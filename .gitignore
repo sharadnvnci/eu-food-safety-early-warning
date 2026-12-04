@@ -1,0 +1,18 @@
+﻿# Large datasets & database dumps (share via Google Drive / OneDrive instead)
+data/raw/*
+data/processed/*
+data/db_dumps/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/db_dumps/.gitkeep
+
+# Python & Jupyter artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Local archive notebooks
+notebooks/search-ignore.ipynb

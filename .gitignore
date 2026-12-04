@@ -13,6 +13,11 @@ __pycache__/
 .venv/
 venv/
 .env
+env.txt
 
 # Local archive notebooks
 notebooks/search-ignore.ipynb
+
+# Local env text & Word lock files
+env.txt
+~$*

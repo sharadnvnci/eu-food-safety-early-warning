@@ -1,0 +1,214 @@
+# EU Food Safety Early-Warning Pipeline
+
+## 1. Shared MongoDB Database (`food_safety_ai.raw_rasff`)
+* **Google Drive Download (`raw_rasff.archive`):** <PASTE_GOOGLE_DRIVE_LINK_HERE>
+* **Total Documents:** `91,024` unique RASFF notifications (`57,278` Excel-only, `29,710` JSON-only, `4,036` Excel+JSON)
+* **Active Text Index:** `idx_rasff_subject_text` (weighted `$text` index on `raw_payload.subject`, `raw_payload.product`, `raw_payload.product.description`, `raw_payload.product category`, `raw_payload.product.productCategory.description`)
+
+### How to Restore Locally
+1. Download `raw_rasff.archive` from Google Drive into `data/db_dumps/raw_rasff.archive`.
+2. Run in terminal:
+   ```bash
+   mongorestore --archive="data/db_dumps/raw_rasff.archive" --gzip
+   ```
+
+---
+
+## 2. Exact MongoDB Document Schema (`food_safety_ai.raw_rasff`)
+
+Every document in `raw_rasff` uses a top-level metadata envelope where `raw_payload` is always an array (`list[dict]`). Depending on `source_format` (`"Excel"`, `"JSON"`, or `"Excel+JSON"`), elements inside `raw_payload` follow the exact schemas below:
+
+```json
+{
+  "_id": "2014.0071",
+  "source_format": "Excel | JSON | Excel+JSON",
+  "ingested_at": "2026-12-03T21:56:56.083386+00:00",
+  "row_count": 2,
+  "raw_payload": [
+    {
+      "REFERENCE": "2014.0071",
+      "Date": "2014-01-17 00:00:00",
+      "notifying": "DENMARK",
+      "origin": "TUNISIA",
+      "Type": "food",
+      "type2": "alert",
+      "notification basis": "consumer complaint",
+      "subject": "rat droppings in dates from Tunisia, packaged in Italy",
+      "product": "dates",
+      "product category": "fruits and vegetables",
+      "Action taken": "recall from consumers",
+      "distribution status": "distribution to other member countries",
+      "hazard category": "foreign bodies",
+      "substance/finding": "rat droppings",
+      "full hazard": "rat droppings",
+      "Result": null,
+      "units": "/g"
+    },
+    {
+      "id": 107773,
+      "reference": "2014.0071",
+      "subject": "food - consumer complaint - alert notification - Dates - Rat droppings - unknown.origin",
+      "ecValidationDate": "17-01-2014 16:24:02",
+      "lastUpdate": "01-04-2014 15:35:55",
+      "notificationClassification": {
+        "id": 306,
+        "description": "alert notification"
+      },
+      "productType": {
+        "id": 283,
+        "description": "food"
+      },
+      "notificationBasis": {
+        "id": 18683,
+        "description": "consumer complaint"
+      },
+      "product": {
+        "id": 123026,
+        "description": "Dates",
+        "productCategory": {
+          "id": 18448,
+          "description": "fruits and vegetables"
+        },
+        "findings": [
+          {
+            "id": 123031,
+            "name": "rat droppings  - foreign bodies - accidental or environmental contamination",
+            "analyticalResult": "Confirmed visually as rat dropping",
+            "samplingDate": "09-01-2014 00:00:00",
+            "maxPermittedLvlQuantities": "Absence",
+            "findingCatalogue": {
+              "deserialiseType": "eu.europa.ec.sante.rasff.common.model.dto.catalogue.HistoricalFindingCatalogueDTO",
+              "scdCatalogueId": 10196,
+              "description": "rat droppings  ",
+              "definitionCode": "FINDING",
+              "languageCode": "en",
+              "startDate": "30-10-2026 10:20:17.000",
+              "endDate": "01-12-2050 00:00:00.000",
+              "childrenByKey": {
+                "NAF_TYPE": {
+                  "description": "accidental or environmental contamination",
+                  "linkable": false,
+                  "displayedTreeName": "accidental or environmental contamination"
+                },
+                "SUBSTANCE_NAF": {
+                  "description": "rat droppings ",
+                  "linkable": false,
+                  "displayedTreeName": "rat droppings "
+                },
+                "AF_TYPE": {
+                  "description": "foreign bodies",
+                  "linkable": false,
+                  "displayedTreeName": "foreign bodies"
+                }
+              },
+              "fullDescription": "rat droppings  - foreign bodies - accidental or environmental contamination",
+              "findingLinkId": 1805,
+              "isNonAnaliticalFinding": false,
+              "isAnaliticalFinding": true,
+              "afType": "foreign bodies",
+              "findingType": "foreign bodies",
+              "nafType": "accidental or environmental contamination",
+              "substanceNaf": "rat droppings ",
+              "reference": "",
+              "title": ""
+            },
+            "unit": "/g",
+            "maxPermittedLvlUnit": "/g",
+            "maxPermittedLvl": "Absence /g"
+          }
+        ],
+        "productDescriptions": [
+          {
+            "id": 123027,
+            "productAspect": "Plastic bags of 200 g",
+            "labelling": "See attached fotos",
+            "weight": "200.0",
+            "weightUnit": {
+              "id": 18974,
+              "description": "g"
+            },
+            "temperature": {
+              "id": 27368,
+              "description": "ambient"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "id": 123042,
+            "takenBy": {
+              "id": 5008,
+              "organizationName": "Denmark",
+              "isoCode": "DK"
+            },
+            "url": "http://foedevarestyrelsen.dk...",
+            "actionTaken": {
+              "id": 18836,
+              "description": "recall from consumer"
+            }
+          }
+        ],
+        "distributionStatus": {
+          "id": 219,
+          "description": "distribution to other member countries"
+        }
+      },
+      "risk": {
+        "id": 4737,
+        "riskDecision": "serious",
+        "hazardObserved": "optional string (present on select records)",
+        "numberOfPersonsAffected": 0,
+        "typeOfIllness": "optional string (present on select records)"
+      },
+      "organizationFlags": [
+        {
+          "organization": {
+            "id": 10217,
+            "description": "Tunisia",
+            "code": "TN",
+            "countryNetworkOrganizationId": 5222
+          },
+          "notificationFlags": [
+            {
+              "notificationId": 107773,
+              "flagType": "ORIGIN | NOTIFYING | DISTRIBUTION | FOR_FOLLOW_UP | FOR_ATTENTION | OPERATOR"
+            }
+          ]
+        }
+      ],
+      "followups": [
+        {
+          "fupNumber": 1,
+          "fupId": 106190,
+          "networkOrganizationId": 1,
+          "organizationDescription": "European Commission",
+          "organizationCode": "EU",
+          "fupDate": "17-01-2014 16:25:31",
+          "fupType": {
+            "id": 27667,
+            "description": "notification upgrade"
+          },
+          "additionalInfoId": 31274050
+        }
+      ],
+      "notificationStatus": "ec_validated",
+      "additionalInformations": [
+        {
+          "id": 31272833,
+          "organization": "AGES - Austrian agency for health and food safety",
+          "contactPerson": "Contact Name"
+        }
+      ],
+      "localConsumerLinksByCountry": {
+        "5008": [
+          {
+            "id": 10,
+            "countryNetworkOrganizationId": 5008,
+            "link": "https://foedevarestyrelsen.dk"
+          }
+        ]
+      }
+    }
+  ]
+}
+```

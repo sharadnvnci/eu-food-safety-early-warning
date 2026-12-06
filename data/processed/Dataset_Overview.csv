@@ -1,0 +1,3 @@
+﻿dataset,source_file,records,columns,missing_cells
+FAOSTAT,data/raw/FAOSTAT/pesticides.csv,104650,16,99609
+Eurostat,data/raw/Eurostat/trade.csv,5648,10,0

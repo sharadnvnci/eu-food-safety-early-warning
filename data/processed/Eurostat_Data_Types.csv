@@ -1,0 +1,11 @@
+﻿dataset,column,data_type,non_null_count
+Eurostat,DATAFLOW,str,5648
+Eurostat,LAST UPDATE,datetime64[us],5648
+Eurostat,freq,str,5648
+Eurostat,reporter,str,5648
+Eurostat,partner,str,5648
+Eurostat,product,str,5648
+Eurostat,flow,str,5648
+Eurostat,indicators,str,5648
+Eurostat,TIME_PERIOD,datetime64[us],5648
+Eurostat,OBS_VALUE,float64,5648

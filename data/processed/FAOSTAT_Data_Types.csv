@@ -1,0 +1,17 @@
+﻿dataset,column,data_type,non_null_count
+FAOSTAT,Area Code,str,104650
+FAOSTAT,Area Code (M49),str,104650
+FAOSTAT,Area,str,104650
+FAOSTAT,Item Code,str,104650
+FAOSTAT,Item,str,104650
+FAOSTAT,Element Code,str,104650
+FAOSTAT,Element,str,104650
+FAOSTAT,Year Code,Int64,104650
+FAOSTAT,Year,Int64,104650
+FAOSTAT,Unit,str,104650
+FAOSTAT,Value,float64,104633
+FAOSTAT,Flag,str,104650
+FAOSTAT,Note,str,18435
+FAOSTAT,measurement_status,str,104650
+FAOSTAT,iqr_assessed,bool,104650
+FAOSTAT,iqr_outlier,boolean,91273

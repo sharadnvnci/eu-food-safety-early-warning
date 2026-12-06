@@ -1,0 +1,17 @@
+﻿dataset,column,missing_count,missing_percentage,available_count
+FAOSTAT,Area Code,0,0.0,104650
+FAOSTAT,Area Code (M49),0,0.0,104650
+FAOSTAT,Area,0,0.0,104650
+FAOSTAT,Item Code,0,0.0,104650
+FAOSTAT,Item,0,0.0,104650
+FAOSTAT,Element Code,0,0.0,104650
+FAOSTAT,Element,0,0.0,104650
+FAOSTAT,Year Code,0,0.0,104650
+FAOSTAT,Year,0,0.0,104650
+FAOSTAT,Unit,0,0.0,104650
+FAOSTAT,Value,17,0.0162,104633
+FAOSTAT,Flag,0,0.0,104650
+FAOSTAT,Note,86215,82.3841,18435
+FAOSTAT,measurement_status,0,0.0,104650
+FAOSTAT,iqr_assessed,0,0.0,104650
+FAOSTAT,iqr_outlier,13377,12.7826,91273

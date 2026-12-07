@@ -1,0 +1,837 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2294.38 1687.5" width="2294.38" height="1687.5" id="m5aade8__root" data-diagram-type="er">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .t-code{font-family:'Google Sans Mono','Roboto Mono',monospace}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .t-label-strong{font-size:13px;font-weight:700}.mercat .t-edge{font-size:11px;font-weight:400}.mercat .t-code{font-size:11px;font-weight:400}.mercat .t-micro{font-size:8px;font-weight:600}</style>
+  <style data-mercat-style="theme-light">#m5aade8__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-hdr:#f4f4f4;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7;--m-key-badge:#e9e9e9}</style>
+  <style data-mercat-style="theme-dark">#m5aade8__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-hdr:#292929;--m-pill-bg:#232323;--m-pill-border:#424242;--m-key-badge:#333333}</style>
+  <style data-mercat-style="type">#m5aade8__root .m-node&gt;.m-shape{stroke-width:1px}#m5aade8__root .m-node .er-header{fill:var(--m-group-hdr);stroke:var(--m-node-stroke);stroke-width:1px}#m5aade8__root .m-node .er-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#m5aade8__root .m-node .er-attr-type{fill:var(--m-text-sec)}#m5aade8__root .m-node .er-key-badge{fill:var(--m-key-badge);stroke:none}#m5aade8__root .m-node .er-key-badge-text{fill:var(--m-text)}</style>
+  <g class="mercat mercat-er" transform="translate(-35, 133)">
+    <defs>
+      <marker id="m5aade8__mk-only-one" refX="13.5" refY="4.8" markerWidth="13.5" markerHeight="9.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 4.8 L 13.5 4.8 M 10.5 0.8 L 10.5 8.8 M 7 0.8 L 7 8.8" class="m-marker" fill="none" stroke="var(--m-line)" stroke-width="1.25" stroke-linecap="round"/>
+      </marker>
+      <marker id="m5aade8__mk-zero-many" refX="20" refY="5" markerWidth="20" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 5 L 20 5 M 20 0.7 L 13 5 L 20 9.3" class="m-marker" fill="none" stroke="var(--m-line)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="8.9" cy="5" r="2.6" class="m-marker" fill="var(--m-bg)" stroke="var(--m-line)" stroke-width="1.25"/>
+      </marker>
+      <marker id="m5aade8__mk-zero-one" refX="16" refY="4.8" markerWidth="16" markerHeight="9.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 4.8 L 16 4.8 M 13.5 0.8 L 13.5 8.8" class="m-marker" fill="none" stroke="var(--m-line)" stroke-width="1.25" stroke-linecap="round"/>
+        <circle cx="8.9" cy="4.8" r="2.6" class="m-marker" fill="var(--m-bg)" stroke="var(--m-line)" stroke-width="1.25"/>
+      </marker>
+    </defs>
+    <g class="m-node m-node--rect" id="m5aade8__node__raw_5fingestion_5flog" data-role="vertex">
+      <rect x="72.48" y="394" width="160.22" height="122" class="m-shape"/>
+      <rect x="72.48" y="394" width="160.22" height="34" class="m-shape er-header"/>
+      <line x1="72.48" y1="428" x2="232.7" y2="428" class="er-divider"/>
+      <text x="152.59" y="411" class="m-label t-label-strong" text-anchor="middle">raw_ingestion_log</text>
+      <g class="m-node m-field" id="m5aade8__field__raw_5fingestion_5flog__batch_5fid" data-role="member">
+        <rect x="78.48" y="432" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="88.04" y="439" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="105.6" y="439" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="224.7" y="439" class="m-label er-attr-name t-code" text-anchor="end">batch_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5fingestion_5flog__dataset_5fname" data-role="member">
+        <text x="80.48" y="461" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="224.7" y="461" class="m-label er-attr-name t-code" text-anchor="end">dataset_name</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5fingestion_5flog__file_5fchecksum" data-role="member">
+        <text x="80.48" y="483" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="224.7" y="483" class="m-label er-attr-name t-code" text-anchor="end">file_checksum</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5fingestion_5flog__status" data-role="member">
+        <text x="80.48" y="505" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="224.7" y="505" class="m-label er-attr-name t-code" text-anchor="end">status</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5fdim_5fcountry" data-role="vertex">
+      <rect x="53.31" y="556" width="198.56" height="166" class="m-shape"/>
+      <rect x="53.31" y="556" width="198.56" height="34" class="m-shape er-header"/>
+      <line x1="53.31" y1="590" x2="251.87" y2="590" class="er-divider"/>
+      <text x="152.59" y="573" class="m-label t-label-strong" text-anchor="middle">integrated_dim_country</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fcountry__origin_5fcountry_5fiso" data-role="member">
+        <rect x="59.31" y="594" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="68.87" y="601" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="86.43" y="601" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="243.87" y="601" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fcountry__iso2_5fcode" data-role="member">
+        <text x="61.31" y="623" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="243.87" y="623" class="m-label er-attr-name t-code" text-anchor="end">iso2_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fcountry__m49_5fcode" data-role="member">
+        <text x="61.31" y="645" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="243.87" y="645" class="m-label er-attr-name t-code" text-anchor="end">m49_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fcountry__is_5feu_5fmember" data-role="member">
+        <text x="61.31" y="667" class="m-label er-attr-type t-code" text-anchor="start">boolean</text>
+        <text x="243.87" y="667" class="m-label er-attr-name t-code" text-anchor="end">is_eu_member</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5fdim_5fcommodity" data-role="vertex">
+      <rect x="50.15" y="762" width="204.88" height="100" class="m-shape"/>
+      <rect x="50.15" y="762" width="204.88" height="34" class="m-shape er-header"/>
+      <line x1="50.15" y1="796" x2="255.03" y2="796" class="er-divider"/>
+      <text x="152.59" y="779" class="m-label t-label-strong" text-anchor="middle">integrated_dim_commodity</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fcommodity__hs2_5fcode" data-role="member">
+        <rect x="56.15" y="800" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="65.71" y="807" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="83.27" y="807" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="247.03" y="807" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fcommodity__commodity_5fgroup_5fname" data-role="member">
+        <text x="58.15" y="829" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="247.03" y="829" class="m-label er-attr-name t-code" text-anchor="end">commodity_group_name</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5fdim_5ftime" data-role="vertex">
+      <rect x="63.22" y="902" width="178.73" height="100" class="m-shape"/>
+      <rect x="63.22" y="902" width="178.73" height="34" class="m-shape er-header"/>
+      <line x1="63.22" y1="936" x2="241.95" y2="936" class="er-divider"/>
+      <text x="152.59" y="919" class="m-label t-label-strong" text-anchor="middle">integrated_dim_time</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5ftime__year_5fquarter" data-role="member">
+        <rect x="69.22" y="940" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="78.78" y="947" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="96.34" y="947" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="233.95" y="947" class="m-label er-attr-name t-code" text-anchor="end">year_quarter</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5ftime__year" data-role="member">
+        <text x="71.22" y="969" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="233.95" y="969" class="m-label er-attr-name t-code" text-anchor="end">year</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5ftime__quarter" data-role="member">
+        <text x="71.22" y="991" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="233.95" y="991" class="m-label er-attr-name t-code" text-anchor="end">quarter</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5fdim_5fhazard" data-role="vertex">
+      <rect x="50" y="1042" width="205.17" height="78" class="m-shape"/>
+      <rect x="50" y="1042" width="205.17" height="34" class="m-shape er-header"/>
+      <line x1="50" y1="1076" x2="255.17" y2="1076" class="er-divider"/>
+      <text x="152.59" y="1059" class="m-label t-label-strong" text-anchor="middle">integrated_dim_hazard</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fhazard__raw_5fhazard_5fcategory" data-role="member">
+        <rect x="56" y="1080" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="65.56" y="1087" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="83.12" y="1087" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="247.17" y="1087" class="m-label er-attr-name t-code" text-anchor="end">raw_hazard_category</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fhazard__hazard_5fgroup" data-role="member">
+        <text x="58" y="1109" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="247.17" y="1109" class="m-label er-attr-name t-code" text-anchor="end">hazard_group</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__raw_5feurostat_5ftrade" data-role="vertex">
+      <rect x="410.48" y="-118" width="154.79" height="100" class="m-shape"/>
+      <rect x="410.48" y="-118" width="154.79" height="34" class="m-shape er-header"/>
+      <line x1="410.48" y1="-84" x2="565.27" y2="-84" class="er-divider"/>
+      <text x="487.88" y="-101" class="m-label t-label-strong" text-anchor="middle">raw_eurostat_trade</text>
+      <g class="m-node m-field" id="m5aade8__field__raw_5feurostat_5ftrade__raw_5fid" data-role="member">
+        <rect x="416.48" y="-80" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="426.04" y="-73" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="443.6" y="-73" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="557.27" y="-73" class="m-label er-attr-name t-code" text-anchor="end">raw_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5feurostat_5ftrade__batch_5fid" data-role="member">
+        <rect x="416.48" y="-58" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="425.82" y="-51" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="443.15" y="-51" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="557.27" y="-51" class="m-label er-attr-name t-code" text-anchor="end">batch_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5feurostat_5ftrade__source_5frecord" data-role="member">
+        <text x="418.48" y="-29" class="m-label er-attr-type t-code" text-anchor="start">jsonb</text>
+        <text x="557.27" y="-29" class="m-label er-attr-name t-code" text-anchor="end">source_record</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5fmap_5feurostat_5fhs4" data-role="vertex">
+      <rect x="377.03" y="161" width="221.7" height="78" class="m-shape"/>
+      <rect x="377.03" y="161" width="221.7" height="34" class="m-shape er-header"/>
+      <line x1="377.03" y1="195" x2="598.73" y2="195" class="er-divider"/>
+      <text x="487.88" y="178" class="m-label t-label-strong" text-anchor="middle">integrated_map_eurostat_hs4</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fmap_5feurostat_5fhs4__hs4_5fcode" data-role="member">
+        <rect x="383.03" y="199" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="392.59" y="206" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="410.15" y="206" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="590.73" y="206" class="m-label er-attr-name t-code" text-anchor="end">hs4_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fmap_5feurostat_5fhs4__hs2_5fcode" data-role="member">
+        <rect x="383.03" y="221" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="392.36" y="228" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="409.7" y="228" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="590.73" y="228" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__raw_5fefsa_5fmonitoring" data-role="vertex">
+      <rect x="406.01" y="382" width="163.73" height="100" class="m-shape"/>
+      <rect x="406.01" y="382" width="163.73" height="34" class="m-shape er-header"/>
+      <line x1="406.01" y1="416" x2="569.74" y2="416" class="er-divider"/>
+      <text x="487.88" y="399" class="m-label t-label-strong" text-anchor="middle">raw_efsa_monitoring</text>
+      <g class="m-node m-field" id="m5aade8__field__raw_5fefsa_5fmonitoring__raw_5fid" data-role="member">
+        <rect x="412.01" y="420" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="421.57" y="427" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="439.13" y="427" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="561.74" y="427" class="m-label er-attr-name t-code" text-anchor="end">raw_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5fefsa_5fmonitoring__batch_5fid" data-role="member">
+        <rect x="412.01" y="442" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="421.34" y="449" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="438.68" y="449" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="561.74" y="449" class="m-label er-attr-name t-code" text-anchor="end">batch_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5fefsa_5fmonitoring__source_5frecord" data-role="member">
+        <text x="414.01" y="471" class="m-label er-attr-type t-code" text-anchor="start">jsonb</text>
+        <text x="561.74" y="471" class="m-label er-attr-name t-code" text-anchor="end">source_record</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5fdim_5fcountry_5falias" data-role="vertex">
+      <rect x="378.32" y="522" width="219.11" height="78" class="m-shape"/>
+      <rect x="378.32" y="522" width="219.11" height="34" class="m-shape er-header"/>
+      <line x1="378.32" y1="556" x2="597.43" y2="556" class="er-divider"/>
+      <text x="487.88" y="539" class="m-label t-label-strong" text-anchor="middle">integrated_dim_country_alias</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fcountry_5falias__raw_5forigin" data-role="member">
+        <rect x="384.32" y="560" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="393.88" y="567" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="411.44" y="567" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="589.43" y="567" class="m-label er-attr-name t-code" text-anchor="end">raw_origin</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fdim_5fcountry_5falias__origin_5fcountry_5fiso" data-role="member">
+        <rect x="384.32" y="582" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="393.65" y="589" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="410.99" y="589" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="589.43" y="589" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5fmap_5fefsa_5fmatrix" data-role="vertex">
+      <rect x="381.69" y="690" width="212.37" height="100" class="m-shape"/>
+      <rect x="381.69" y="690" width="212.37" height="34" class="m-shape er-header"/>
+      <line x1="381.69" y1="724" x2="594.06" y2="724" class="er-divider"/>
+      <text x="487.88" y="707" class="m-label t-label-strong" text-anchor="middle">integrated_map_efsa_matrix</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fmap_5fefsa_5fmatrix__matrix_5fcode" data-role="member">
+        <rect x="387.69" y="728" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="397.25" y="735" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="414.81" y="735" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="586.06" y="735" class="m-label er-attr-name t-code" text-anchor="end">matrix_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fmap_5fefsa_5fmatrix__hs2_5fcode" data-role="member">
+        <rect x="387.69" y="750" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="397.03" y="757" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="414.36" y="757" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="586.06" y="757" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__raw_5ffaostat_5fpesticides" data-role="vertex">
+      <rect x="398.66" y="830" width="178.42" height="100" class="m-shape"/>
+      <rect x="398.66" y="830" width="178.42" height="34" class="m-shape er-header"/>
+      <line x1="398.66" y1="864" x2="577.09" y2="864" class="er-divider"/>
+      <text x="487.88" y="847" class="m-label t-label-strong" text-anchor="middle">raw_faostat_pesticides</text>
+      <g class="m-node m-field" id="m5aade8__field__raw_5ffaostat_5fpesticides__raw_5fid" data-role="member">
+        <rect x="404.66" y="868" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="414.22" y="875" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="431.78" y="875" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="569.09" y="875" class="m-label er-attr-name t-code" text-anchor="end">raw_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5ffaostat_5fpesticides__batch_5fid" data-role="member">
+        <rect x="404.66" y="890" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="414" y="897" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="431.34" y="897" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="569.09" y="897" class="m-label er-attr-name t-code" text-anchor="end">batch_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5ffaostat_5fpesticides__source_5frecord" data-role="member">
+        <text x="406.66" y="919" class="m-label er-attr-type t-code" text-anchor="start">jsonb</text>
+        <text x="569.09" y="919" class="m-label er-attr-name t-code" text-anchor="end">source_record</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__raw_5frasff_5fnotifications" data-role="vertex">
+      <rect x="398.92" y="1020" width="177.92" height="100" class="m-shape"/>
+      <rect x="398.92" y="1020" width="177.92" height="34" class="m-shape er-header"/>
+      <line x1="398.92" y1="1054" x2="576.83" y2="1054" class="er-divider"/>
+      <text x="487.88" y="1037" class="m-label t-label-strong" text-anchor="middle">raw_rasff_notifications</text>
+      <g class="m-node m-field" id="m5aade8__field__raw_5frasff_5fnotifications__raw_5fid" data-role="member">
+        <rect x="404.92" y="1058" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="414.48" y="1065" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="432.04" y="1065" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="568.83" y="1065" class="m-label er-attr-name t-code" text-anchor="end">raw_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5frasff_5fnotifications__batch_5fid" data-role="member">
+        <rect x="404.92" y="1080" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="414.25" y="1087" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="431.59" y="1087" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="568.83" y="1087" class="m-label er-attr-name t-code" text-anchor="end">batch_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__raw_5frasff_5fnotifications__source_5frecord" data-role="member">
+        <text x="406.92" y="1109" class="m-label er-attr-type t-code" text-anchor="start">jsonb</text>
+        <text x="568.83" y="1109" class="m-label er-attr-name t-code" text-anchor="end">source_record</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5fmap_5frasff_5fproduct" data-role="vertex">
+      <rect x="375.17" y="1299" width="225.4" height="78" class="m-shape"/>
+      <rect x="375.17" y="1299" width="225.4" height="34" class="m-shape er-header"/>
+      <line x1="375.17" y1="1333" x2="600.58" y2="1333" class="er-divider"/>
+      <text x="487.88" y="1316" class="m-label t-label-strong" text-anchor="middle">integrated_map_rasff_product</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fmap_5frasff_5fproduct__rule_5fid" data-role="member">
+        <rect x="381.17" y="1337" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="390.73" y="1344" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="408.29" y="1344" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="592.58" y="1344" class="m-label er-attr-name t-code" text-anchor="end">rule_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5fmap_5frasff_5fproduct__hs2_5fcode" data-role="member">
+        <rect x="381.17" y="1359" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="390.51" y="1366" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="407.84" y="1366" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="592.58" y="1366" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__staging_5feurostat_5fmonthly" data-role="vertex">
+      <rect x="722.18" y="269" width="218.15" height="144" class="m-shape"/>
+      <rect x="722.18" y="269" width="218.15" height="34" class="m-shape er-header"/>
+      <line x1="722.18" y1="303" x2="940.33" y2="303" class="er-divider"/>
+      <text x="831.26" y="286" class="m-label t-label-strong" text-anchor="middle">staging_eurostat_monthly</text>
+      <g class="m-node m-field" id="m5aade8__field__staging_5feurostat_5fmonthly__partner_5fcountry_5fiso" data-role="member">
+        <rect x="728.18" y="307" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="744.23" y="314" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="768.28" y="314" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="932.33" y="314" class="m-label er-attr-name t-code" text-anchor="end">partner_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5feurostat_5fmonthly__hs4_5fcode" data-role="member">
+        <rect x="728.18" y="329" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="744.23" y="336" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="768.28" y="336" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="932.33" y="336" class="m-label er-attr-name t-code" text-anchor="end">hs4_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5feurostat_5fmonthly__year_5fmonth" data-role="member">
+        <rect x="728.18" y="351" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="737.74" y="358" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="755.3" y="358" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="932.33" y="358" class="m-label er-attr-name t-code" text-anchor="end">year_month</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__staging_5fefsa_5fexceedances" data-role="vertex">
+      <rect x="730.71" y="476.25" width="201.11" height="122" class="m-shape"/>
+      <rect x="730.71" y="476.25" width="201.11" height="34" class="m-shape er-header"/>
+      <line x1="730.71" y1="510.25" x2="931.81" y2="510.25" class="er-divider"/>
+      <text x="831.26" y="493.25" class="m-label t-label-strong" text-anchor="middle">staging_efsa_exceedances</text>
+      <g class="m-node m-field" id="m5aade8__field__staging_5fefsa_5fexceedances__sample_5frecord_5fid" data-role="member">
+        <rect x="736.71" y="514.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="746.27" y="521.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="763.83" y="521.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="923.81" y="521.25" class="m-label er-attr-name t-code" text-anchor="end">sample_record_id</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5fefsa_5fexceedances__origin_5fcountry_5fiso" data-role="member">
+        <rect x="736.71" y="536.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="746.04" y="543.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="763.38" y="543.25" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="923.81" y="543.25" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5fefsa_5fexceedances__matrix_5fcode" data-role="member">
+        <rect x="736.71" y="558.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="746.04" y="565.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="763.38" y="565.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="923.81" y="565.25" class="m-label er-attr-name t-code" text-anchor="end">matrix_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5fefsa_5fexceedances__report_5fyear" data-role="member">
+        <text x="738.71" y="587.25" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="923.81" y="587.25" class="m-label er-attr-name t-code" text-anchor="end">report_year</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__staging_5fefsa_5fborder_5fcontrols" data-role="vertex">
+      <rect x="720.58" y="638.25" width="221.36" height="122" class="m-shape"/>
+      <rect x="720.58" y="638.25" width="221.36" height="34" class="m-shape er-header"/>
+      <line x1="720.58" y1="672.25" x2="941.94" y2="672.25" class="er-divider"/>
+      <text x="831.26" y="655.25" class="m-label t-label-strong" text-anchor="middle">staging_efsa_border_controls</text>
+      <g class="m-node m-field" id="m5aade8__field__staging_5fefsa_5fborder_5fcontrols__origin_5fcountry_5fiso" data-role="member">
+        <rect x="726.58" y="676.25" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="742.63" y="683.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="766.67" y="683.25" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="933.94" y="683.25" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5fefsa_5fborder_5fcontrols__matrix_5fcode" data-role="member">
+        <rect x="726.58" y="698.25" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="742.63" y="705.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="766.67" y="705.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="933.94" y="705.25" class="m-label er-attr-name t-code" text-anchor="end">matrix_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5fefsa_5fborder_5fcontrols__report_5fyear" data-role="member">
+        <rect x="726.58" y="720.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="736.14" y="727.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="753.7" y="727.25" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="933.94" y="727.25" class="m-label er-attr-name t-code" text-anchor="end">report_year</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__staging_5ffaostat_5fpesticides" data-role="vertex">
+      <rect x="730.01" y="800.25" width="202.5" height="122" class="m-shape"/>
+      <rect x="730.01" y="800.25" width="202.5" height="34" class="m-shape er-header"/>
+      <line x1="730.01" y1="834.25" x2="932.51" y2="834.25" class="er-divider"/>
+      <text x="831.26" y="817.25" class="m-label t-label-strong" text-anchor="middle">staging_faostat_pesticides</text>
+      <g class="m-node m-field" id="m5aade8__field__staging_5ffaostat_5fpesticides__country_5fiso" data-role="member">
+        <rect x="736.01" y="838.25" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="752.06" y="845.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="776.11" y="845.25" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="924.51" y="845.25" class="m-label er-attr-name t-code" text-anchor="end">country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5ffaostat_5fpesticides__year" data-role="member">
+        <rect x="736.01" y="860.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="745.57" y="867.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="763.13" y="867.25" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="924.51" y="867.25" class="m-label er-attr-name t-code" text-anchor="end">year</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5ffaostat_5fpesticides__item_5fcode" data-role="member">
+        <rect x="736.01" y="882.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="745.57" y="889.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="763.13" y="889.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="924.51" y="889.25" class="m-label er-attr-name t-code" text-anchor="end">item_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5ffaostat_5fpesticides__element_5fcode" data-role="member">
+        <rect x="736.01" y="904.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="745.57" y="911.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="763.13" y="911.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="924.51" y="911.25" class="m-label er-attr-name t-code" text-anchor="end">element_code</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__staging_5frasff_5falerts" data-role="vertex">
+      <rect x="732.2" y="1025.5" width="198.11" height="166" class="m-shape"/>
+      <rect x="732.2" y="1025.5" width="198.11" height="34" class="m-shape er-header"/>
+      <line x1="732.2" y1="1059.5" x2="930.32" y2="1059.5" class="er-divider"/>
+      <text x="831.26" y="1042.5" class="m-label t-label-strong" text-anchor="middle">staging_rasff_alerts</text>
+      <g class="m-node m-field" id="m5aade8__field__staging_5frasff_5falerts__reference" data-role="member">
+        <rect x="738.2" y="1063.5" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="747.76" y="1070.5" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="765.32" y="1070.5" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="922.32" y="1070.5" class="m-label er-attr-name t-code" text-anchor="end">reference</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5frasff_5falerts__origin_5fcountry_5fiso" data-role="member">
+        <rect x="738.2" y="1085.5" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="747.54" y="1092.5" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="764.87" y="1092.5" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="922.32" y="1092.5" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5frasff_5falerts__hs2_5fcode" data-role="member">
+        <rect x="738.2" y="1107.5" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="747.54" y="1114.5" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="764.87" y="1114.5" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="922.32" y="1114.5" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__staging_5frasff_5falerts__year_5fquarter" data-role="member">
+        <rect x="738.2" y="1129.5" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="747.54" y="1136.5" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="764.87" y="1136.5" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="922.32" y="1136.5" class="m-label er-attr-name t-code" text-anchor="end">year_quarter</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5ffact_5ftrade_5fquarterly" data-role="vertex">
+      <rect x="1063.27" y="291" width="234.91" height="100" class="m-shape"/>
+      <rect x="1063.27" y="291" width="234.91" height="34" class="m-shape er-header"/>
+      <line x1="1063.27" y1="325" x2="1298.17" y2="325" class="er-divider"/>
+      <text x="1180.72" y="308" class="m-label t-label-strong" text-anchor="middle">integrated_fact_trade_quarterly</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5ftrade_5fquarterly__origin_5fcountry_5fiso" data-role="member">
+        <rect x="1069.27" y="329" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1085.31" y="336" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1109.36" y="336" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="1290.17" y="336" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5ftrade_5fquarterly__hs2_5fcode" data-role="member">
+        <rect x="1069.27" y="351" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1085.31" y="358" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1109.36" y="358" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1290.17" y="358" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5ftrade_5fquarterly__year_5fquarter" data-role="member">
+        <rect x="1069.27" y="373" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1085.31" y="380" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1109.36" y="380" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1290.17" y="380" class="m-label er-attr-name t-code" text-anchor="end">year_quarter</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5ffact_5fefsa_5fannual" data-role="vertex">
+      <rect x="1074.88" y="568.25" width="211.68" height="100" class="m-shape"/>
+      <rect x="1074.88" y="568.25" width="211.68" height="34" class="m-shape er-header"/>
+      <line x1="1074.88" y1="602.25" x2="1286.56" y2="602.25" class="er-divider"/>
+      <text x="1180.72" y="585.25" class="m-label t-label-strong" text-anchor="middle">integrated_fact_efsa_annual</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5fefsa_5fannual__origin_5fcountry_5fiso" data-role="member">
+        <rect x="1080.88" y="606.25" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1096.93" y="613.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1120.98" y="613.25" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="1278.56" y="613.25" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5fefsa_5fannual__hs2_5fcode" data-role="member">
+        <rect x="1080.88" y="628.25" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1096.93" y="635.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1120.98" y="635.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1278.56" y="635.25" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5fefsa_5fannual__report_5fyear" data-role="member">
+        <rect x="1080.88" y="650.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1090.44" y="657.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="1108" y="657.25" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="1278.56" y="657.25" class="m-label er-attr-name t-code" text-anchor="end">report_year</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5ffact_5ffaostat_5fannual" data-role="vertex">
+      <rect x="1065.62" y="822.25" width="230.2" height="78" class="m-shape"/>
+      <rect x="1065.62" y="822.25" width="230.2" height="34" class="m-shape er-header"/>
+      <line x1="1065.62" y1="856.25" x2="1295.82" y2="856.25" class="er-divider"/>
+      <text x="1180.72" y="839.25" class="m-label t-label-strong" text-anchor="middle">integrated_fact_faostat_annual</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5ffaostat_5fannual__country_5fiso" data-role="member">
+        <rect x="1071.62" y="860.25" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1087.67" y="867.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1111.71" y="867.25" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="1287.82" y="867.25" class="m-label er-attr-name t-code" text-anchor="end">country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5ffaostat_5fannual__year" data-role="member">
+        <rect x="1071.62" y="882.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1081.18" y="889.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="1098.74" y="889.25" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="1287.82" y="889.25" class="m-label er-attr-name t-code" text-anchor="end">year</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__integrated_5ffact_5falerts_5fquarterly" data-role="vertex">
+      <rect x="1061.94" y="1058.5" width="237.56" height="100" class="m-shape"/>
+      <rect x="1061.94" y="1058.5" width="237.56" height="34" class="m-shape er-header"/>
+      <line x1="1061.94" y1="1092.5" x2="1299.5" y2="1092.5" class="er-divider"/>
+      <text x="1180.72" y="1075.5" class="m-label t-label-strong" text-anchor="middle">integrated_fact_alerts_quarterly</text>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5falerts_5fquarterly__origin_5fcountry_5fiso" data-role="member">
+        <rect x="1067.94" y="1096.5" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1083.99" y="1103.5" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1108.04" y="1103.5" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="1291.5" y="1103.5" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5falerts_5fquarterly__hs2_5fcode" data-role="member">
+        <rect x="1067.94" y="1118.5" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1083.99" y="1125.5" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1108.04" y="1125.5" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1291.5" y="1125.5" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__integrated_5ffact_5falerts_5fquarterly__year_5fquarter" data-role="member">
+        <rect x="1067.94" y="1140.5" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1083.99" y="1147.5" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1108.04" y="1147.5" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1291.5" y="1147.5" class="m-label er-attr-name t-code" text-anchor="end">year_quarter</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__analytics_5fmart_5fquarterly_5frisk" data-role="vertex">
+      <rect x="1419.5" y="667.75" width="219.59" height="144" class="m-shape"/>
+      <rect x="1419.5" y="667.75" width="219.59" height="34" class="m-shape er-header"/>
+      <line x1="1419.5" y1="701.75" x2="1639.09" y2="701.75" class="er-divider"/>
+      <text x="1529.3" y="684.75" class="m-label t-label-strong" text-anchor="middle">analytics_mart_quarterly_risk</text>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fmart_5fquarterly_5frisk__origin_5fcountry_5fiso" data-role="member">
+        <rect x="1425.5" y="705.75" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1441.55" y="712.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1465.6" y="712.75" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="1631.09" y="712.75" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fmart_5fquarterly_5frisk__hs2_5fcode" data-role="member">
+        <rect x="1425.5" y="727.75" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1441.55" y="734.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1465.6" y="734.75" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1631.09" y="734.75" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fmart_5fquarterly_5frisk__year_5fquarter" data-role="member">
+        <rect x="1425.5" y="749.75" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1441.55" y="756.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1465.6" y="756.75" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1631.09" y="756.75" class="m-label er-attr-name t-code" text-anchor="end">year_quarter</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__analytics_5fmodel_5frisk_5fscores" data-role="vertex">
+      <rect x="1759.09" y="678.75" width="213.18" height="122" class="m-shape"/>
+      <rect x="1759.09" y="678.75" width="213.18" height="34" class="m-shape er-header"/>
+      <line x1="1759.09" y1="712.75" x2="1972.28" y2="712.75" class="er-divider"/>
+      <text x="1865.69" y="695.75" class="m-label t-label-strong" text-anchor="middle">analytics_model_risk_scores</text>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fmodel_5frisk_5fscores__model_5fversion" data-role="member">
+        <rect x="1765.09" y="716.75" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1774.65" y="723.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="1792.21" y="723.75" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1964.28" y="723.75" class="m-label er-attr-name t-code" text-anchor="end">model_version</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fmodel_5frisk_5fscores__origin_5fcountry_5fiso" data-role="member">
+        <rect x="1765.09" y="738.75" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1781.14" y="745.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1805.19" y="745.75" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="1964.28" y="745.75" class="m-label er-attr-name t-code" text-anchor="end">origin_country_iso</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fmodel_5frisk_5fscores__hs2_5fcode" data-role="member">
+        <rect x="1765.09" y="760.75" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1781.14" y="767.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1805.19" y="767.75" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1964.28" y="767.75" class="m-label er-attr-name t-code" text-anchor="end">hs2_code</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fmodel_5frisk_5fscores__year_5fquarter" data-role="member">
+        <rect x="1765.09" y="782.75" width="32.1" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1781.14" y="789.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK,FK</text>
+        <text x="1805.19" y="789.75" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="1964.28" y="789.75" class="m-label er-attr-name t-code" text-anchor="end">year_quarter</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m5aade8__node__analytics_5fbacktest_5fevaluation" data-role="vertex">
+      <rect x="2092.28" y="689.75" width="222.1" height="100" class="m-shape"/>
+      <rect x="2092.28" y="689.75" width="222.1" height="34" class="m-shape er-header"/>
+      <line x1="2092.28" y1="723.75" x2="2314.38" y2="723.75" class="er-divider"/>
+      <text x="2203.33" y="706.75" class="m-label t-label-strong" text-anchor="middle">analytics_backtest_evaluation</text>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fbacktest_5fevaluation__model_5fversion" data-role="member">
+        <rect x="2098.28" y="727.75" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="2107.84" y="734.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="2125.4" y="734.75" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="2306.38" y="734.75" class="m-label er-attr-name t-code" text-anchor="end">model_version</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fbacktest_5fevaluation__backtest_5fquarter" data-role="member">
+        <rect x="2098.28" y="749.75" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="2107.84" y="756.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="2125.4" y="756.75" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="2306.38" y="756.75" class="m-label er-attr-name t-code" text-anchor="end">backtest_quarter</text>
+      </g>
+      <g class="m-node m-field" id="m5aade8__field__analytics_5fbacktest_5fevaluation__top_5fk_5fpct" data-role="member">
+        <rect x="2098.28" y="771.75" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="2107.84" y="778.75" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="2125.4" y="778.75" class="m-label er-attr-type t-code" text-anchor="start">numeric</text>
+        <text x="2306.38" y="778.75" class="m-label er-attr-name t-code" text-anchor="end">top_k_pct</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__raw_5fingestion_5flog__raw_5frasff_5fnotifications__0" data-role="connector">
+      <path d="M 232.7 472 L 320.06 472 L 320.06 1087 L 398.92 1087" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label" transform="rotate(-90, 316.37, 750.86)">
+        <rect x="290.17" y="739.71" width="52.41" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="316.37" y="750.86" class="m-label t-edge" text-anchor="middle">batch_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__raw_5fingestion_5flog__raw_5feurostat_5ftrade__0" data-role="connector">
+      <path d="M 232.7 472 L 294.29 472 L 294.29 -51 L 410.48 -51" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="268.09" y="190.7" width="52.41" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="294.29" y="201.85" class="m-label t-edge" text-anchor="middle">batch_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__raw_5fingestion_5flog__raw_5fefsa_5fmonitoring__0" data-role="connector">
+      <path d="M 232.7 472 L 406.01 472" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="260.72" y="475" width="52.41" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="286.93" y="486.15" class="m-label t-edge" text-anchor="middle">batch_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__raw_5fingestion_5flog__raw_5ffaostat_5fpesticides__0" data-role="connector">
+      <path d="M 232.7 472 L 361.76 472 L 361.76 897 L 398.66 897" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="336.19" y="660" width="52.41" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="362.39" y="671.15" class="m-label t-edge" text-anchor="middle">batch_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__raw_5frasff_5fnotifications__staging_5frasff_5falerts__0" data-role="connector">
+      <path d="M 576.83 1087 L 732.2 1087" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-one)"/>
+      <g class="m-edge-label">
+        <rect x="589.86" y="1075.85" width="129.32" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="654.52" y="1087" class="m-label t-edge" text-anchor="middle">unpacks &amp; deduplicates</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__raw_5feurostat_5ftrade__staging_5feurostat_5fmonthly__0" data-role="connector">
+      <path d="M 565.27 -51 L 677.38 -51 L 677.38 330.5 L 722.18 330.5" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-one)"/>
+      <g class="m-edge-label">
+        <rect x="631.82" y="128.6" width="91.13" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="677.38" y="139.75" class="m-label t-edge" text-anchor="middle">unpacks JSONB</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__raw_5fefsa_5fmonitoring__staging_5fefsa_5fexceedances__0" data-role="connector">
+      <path d="M 569.74 449 L 665.64 449 L 665.64 539.58 L 730.71 539.58" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="570.43" y="489.17" width="95.93" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="618.4" y="500.32" class="m-label t-edge" text-anchor="middle">unpacks samples</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__raw_5fefsa_5fmonitoring__staging_5fefsa_5fborder_5fcontrols__0" data-role="connector">
+      <path d="M 569.74 449 L 676.58 449 L 676.58 694.25 L 720.58 694.25" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label" transform="rotate(-90, 667.24, 614.05)">
+        <rect x="601.22" y="602.9" width="132.05" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="667.24" y="614.05" class="m-label t-edge" text-anchor="middle">unpacks Reg 2019/1793</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__raw_5ffaostat_5fpesticides__staging_5ffaostat_5fpesticides__0" data-role="connector">
+      <path d="M 577.09 897 L 730.01 897" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-one)"/>
+      <g class="m-edge-label">
+        <rect x="592.56" y="885.85" width="121.98" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="653.55" y="897" class="m-label t-edge" text-anchor="middle">unpacks &amp; cleans M49</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fcountry__integrated_5fdim_5fcountry_5falias__0" data-role="connector">
+      <path d="M 251.87 578 L 378.32 578" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="263.26" y="566.85" width="87.62" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="307.07" y="578" class="m-label t-edge" text-anchor="middle">resolves names</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fcountry__staging_5frasff_5falerts__0" data-role="connector">
+      <path d="M 251.87 656 L 331.52 656 L 331.52 1209.5 L 781.73 1209.5 L 781.73 1191.5" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="505.3" y="1198.35" width="102.65" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="556.63" y="1209.5" class="m-label t-edge" text-anchor="middle">origin_country_iso</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fcountry__staging_5feurostat_5fmonthly__0" data-role="connector">
+      <path d="M 251.87 656 L 347.52 656 L 347.52 71.5 L 831.26 71.5 L 831.26 269" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="775.64" y="159.1" width="111.24" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="831.26" y="170.25" class="m-label t-edge" text-anchor="middle">partner_country_iso</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fcountry__staging_5fefsa_5fexceedances__0" data-role="connector">
+      <path d="M 251.87 656 L 379.52 656 L 379.52 284 L 523.88 284 L 523.88 476.25 L 831.26 476.25" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="472.55" y="355.48" width="102.65" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="523.88" y="366.63" class="m-label t-edge" text-anchor="middle">origin_country_iso</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fcountry__staging_5fefsa_5fborder_5fcontrols__0" data-role="connector">
+      <path d="M 251.87 656 L 620.23 656 L 620.23 716.25 L 720.58 716.25" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="536.9" y="660" width="102.65" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="588.23" y="671.15" class="m-label t-edge" text-anchor="middle">origin_country_iso</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fcountry__staging_5ffaostat_5fpesticides__0" data-role="connector">
+      <path d="M 251.87 656 L 395.52 656 L 395.52 975 L 831.26 975 L 831.26 922.25" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="579.51" y="963.85" width="67.76" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="613.39" y="975" class="m-label t-edge" text-anchor="middle">country_iso</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fcommodity__integrated_5fmap_5feurostat_5fhs4__0" data-role="connector">
+      <path d="M 255.03 829 L 276.79 829 L 276.79 217 L 377.03 217" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="248.01" y="511.85" width="57.57" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="276.79" y="523" class="m-label t-edge" text-anchor="middle">hs2_code</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fcommodity__integrated_5fmap_5fefsa_5fmatrix__0" data-role="connector">
+      <path d="M 255.03 784 L 381.69 784" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="265.32" y="784.85" width="57.57" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="294.1" y="796" class="m-label t-edge" text-anchor="middle">hs2_code</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fcommodity__integrated_5fmap_5frasff_5fproduct__0" data-role="connector">
+      <path d="M 255.03 829 L 298.67 829 L 298.67 1355 L 375.17 1355" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="253.85" y="998.23" width="57.57" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="282.64" y="1009.38" class="m-label t-edge" text-anchor="middle">hs2_code</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fmap_5frasff_5fproduct__staging_5frasff_5falerts__0" data-role="connector">
+      <path d="M 600.58 1355 L 682.39 1355 L 682.39 1147.5 L 732.2 1147.5" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="616.29" y="1240.1" width="132.2" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="682.39" y="1251.25" class="m-label t-edge" text-anchor="middle">maps category/keyword</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fmap_5feurostat_5fhs4__staging_5feurostat_5fmonthly__0" data-role="connector">
+      <path d="M 598.73 217 L 661.38 217 L 661.38 358 L 722.18 358" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="581.22" y="276.35" width="88.99" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="625.72" y="287.5" class="m-label t-edge" text-anchor="middle">maps hs4_code</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fmap_5fefsa_5fmatrix__staging_5fefsa_5fexceedances__0" data-role="connector">
+      <path d="M 594.06 757 L 681.64 757 L 681.64 568.92 L 730.71 568.92" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="608.5" y="719.45" width="102.69" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="659.84" y="730.6" class="m-label t-edge" text-anchor="middle">maps matrix_code</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fmap_5fefsa_5fmatrix__staging_5fefsa_5fborder_5fcontrols__0" data-role="connector">
+      <path d="M 594.06 747.62 L 720.58 747.62" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="605.97" y="758.7" width="102.69" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="657.32" y="769.85" class="m-label t-edge" text-anchor="middle">maps matrix_code</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5fhazard__staging_5frasff_5falerts__0" data-role="connector">
+      <path d="M 255.17 1098 L 315.52 1098 L 315.52 1539.5 L 831.26 1539.5 L 831.26 1191.5" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="791.84" y="1354.35" width="78.83" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="831.26" y="1365.5" class="m-label t-edge" text-anchor="middle">hazard_group</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5ftime__staging_5frasff_5falerts__0" data-role="connector">
+      <path d="M 241.95 969 L 331.52 969 L 331.52 1450 L 880.79 1450 L 880.79 1191.5" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="843.99" y="1309.6" width="73.59" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="880.79" y="1320.75" class="m-label t-edge" text-anchor="middle">year_quarter</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5fdim_5ftime__staging_5feurostat_5fmonthly__0" data-role="connector">
+      <path d="M 241.95 969 L 331.52 969 L 331.52 337 L 589.03 337 L 589.03 385.5 L 722.18 385.5" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="423.48" y="325.85" width="73.59" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="460.28" y="337" class="m-label t-edge" text-anchor="middle">year_quarter</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__staging_5feurostat_5fmonthly__integrated_5ffact_5ftrade_5fquarterly__0" data-role="connector">
+      <path d="M 940.33 358 L 1063.27 358" class="m-path" marker-start="url(#m5aade8__mk-zero-many)" marker-end="url(#m5aade8__mk-only-one)"/>
+      <g class="m-edge-label">
+        <rect x="932.98" y="346.85" width="137.65" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1001.8" y="358" class="m-label t-edge" text-anchor="middle">aggregates &amp; backfills 0s</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__staging_5frasff_5falerts__integrated_5ffact_5falerts_5fquarterly__0" data-role="connector">
+      <path d="M 930.32 1125.5 L 1061.94 1125.5" class="m-path" marker-start="url(#m5aade8__mk-zero-many)" marker-end="url(#m5aade8__mk-only-one)"/>
+      <g class="m-edge-label">
+        <rect x="944.21" y="1114.35" width="103.83" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="996.13" y="1125.5" class="m-label t-edge" text-anchor="middle">aggregates counts</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__staging_5fefsa_5fexceedances__integrated_5ffact_5fefsa_5fannual__0" data-role="connector">
+      <path d="M 931.81 586.25 L 1074.88 586.25" class="m-path" marker-start="url(#m5aade8__mk-zero-many)" marker-end="url(#m5aade8__mk-only-one)"/>
+      <g class="m-edge-label">
+        <rect x="945.94" y="575.1" width="114.81" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1003.35" y="586.25" class="m-label t-edge" text-anchor="middle">computes MRL rates</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__staging_5fefsa_5fborder_5fcontrols__integrated_5ffact_5fefsa_5fannual__0" data-role="connector">
+      <path d="M 941.94 646.25 L 1074.88 646.25" class="m-path" marker-start="url(#m5aade8__mk-zero-many)" marker-end="url(#m5aade8__mk-only-one)"/>
+      <g class="m-edge-label">
+        <rect x="948.78" y="611.1" width="119.26" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1008.41" y="622.25" class="m-label t-edge" text-anchor="middle">merges Frequency1%</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__staging_5ffaostat_5fpesticides__integrated_5ffact_5ffaostat_5fannual__0" data-role="connector">
+      <path d="M 932.51 878.25 L 1065.62 878.25" class="m-path" marker-start="url(#m5aade8__mk-zero-many)" marker-end="url(#m5aade8__mk-only-one)"/>
+      <g class="m-edge-label">
+        <rect x="939.32" y="867.1" width="119.49" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="999.06" y="878.25" class="m-label t-edge" text-anchor="middle">pivots kg/ha &amp; tonnes</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5ffact_5ftrade_5fquarterly__analytics_5fmart_5fquarterly_5frisk__0" data-role="connector">
+      <path d="M 1298.17 358 L 1367.5 358 L 1367.5 723.75 L 1419.5 723.75" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-one)"/>
+      <g class="m-edge-label">
+        <rect x="1317.91" y="529.72" width="99.18" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1367.5" y="540.88" class="m-label t-edge" text-anchor="middle">active trade spine</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5ffact_5falerts_5fquarterly__analytics_5fmart_5fquarterly_5frisk__0" data-role="connector">
+      <path d="M 1299.5 1125.5 L 1367.5 1125.5 L 1367.5 789.75 L 1419.5 789.75" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-one)"/>
+      <g class="m-edge-label">
+        <rect x="1306.35" y="946.47" width="122.3" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1367.5" y="957.62" class="m-label t-edge" text-anchor="middle">target Y &amp; lags (t-1..4)</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5ffact_5fefsa_5fannual__analytics_5fmart_5fquarterly_5frisk__0" data-role="connector">
+      <path d="M 1286.56 635.25 L 1351.5 635.25 L 1351.5 745.75 L 1419.5 745.75" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="1243.07" y="679.35" width="116.88" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1301.51" y="690.5" class="m-label t-edge" text-anchor="middle">lagged rates (&lt;= Y-1)</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__integrated_5ffact_5ffaostat_5fannual__analytics_5fmart_5fquarterly_5frisk__0" data-role="connector">
+      <path d="M 1295.82 878.25 L 1351.5 878.25 L 1351.5 767.75 L 1419.5 767.75" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="1225.92" y="793.75" width="134.02" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1292.93" y="804.9" class="m-label t-edge" text-anchor="middle">lagged intensity (&lt;= Y-1)</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__analytics_5fmart_5fquarterly_5frisk__analytics_5fmodel_5frisk_5fscores__0" data-role="connector">
+      <path d="M 1639.09 756.75 L 1759.09 756.75" class="m-path" marker-start="url(#m5aade8__mk-only-one)" marker-end="url(#m5aade8__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="1639.51" y="745.6" width="119.17" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1699.09" y="756.75" class="m-label t-edge" text-anchor="middle">scores &amp; ranks routes</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m5aade8__edge__analytics_5fmodel_5frisk_5fscores__analytics_5fbacktest_5fevaluation__0" data-role="connector">
+      <path d="M 1972.28 756.75 L 2092.28 756.75" class="m-path" marker-start="url(#m5aade8__mk-zero-many)" marker-end="url(#m5aade8__mk-only-one)"/>
+      <g class="m-edge-label">
+        <rect x="1962.04" y="745.6" width="140.48" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="2032.28" y="756.75" class="m-label t-edge" text-anchor="middle">evaluates Lift &amp; Recall@K</text>
+      </g>
+    </g>
+  </g>
+</svg>

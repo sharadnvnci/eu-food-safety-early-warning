@@ -111,3 +111,9 @@ ALTER TABLE integrated.fact_faostat_annual OWNER TO food_safety_user;
 ALTER TABLE integrated.fact_trade_quarterly OWNER TO food_safety_user;
 ALTER TABLE integrated.fact_efsa_annual OWNER TO food_safety_user;
 ALTER TABLE integrated.fact_alerts_quarterly OWNER TO food_safety_user;
+
+ALTER TABLE integrated.dim_commodity ADD COLUMN IF NOT EXISTS commodity_group_name TEXT;
+UPDATE integrated.dim_commodity c
+SET commodity_group_name = ch.commodity_description
+FROM integrated.dim_commodity ch
+WHERE ch.hs4_code = c.hs2_code || '00';

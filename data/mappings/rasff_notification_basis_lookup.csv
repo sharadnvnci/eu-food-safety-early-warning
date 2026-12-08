@@ -1,0 +1,18 @@
+raw_notification_basis,record_count,notification_basis
+border control - consignment detained,37181,BORDER_CONTROL
+official control on the market,34826,OFFICIAL_CONTROL_ON_THE_MARKET
+company's own check,14813,COMPANY_S_OWN_CHECK
+,9544,UNSPECIFIED
+border control - consignment released,4896,BORDER_CONTROL
+consumer complaint,4222,CONSUMER_COMPLAINT
+food poisoning,1155,FOOD_POISONING
+monitoring of media,1087,MONITORING_OF_MEDIA
+border control - consignment under customs,910,BORDER_CONTROL
+surveillance programme / monitoring sample,716,SURVEILLANCE_PROGRAMME
+border control - forwarded to destination,343,BORDER_CONTROL
+official control in non-member country,166,OFFICIAL_CONTROL_IN_NON
+official control following RASFF notification,113,OFFICIAL_CONTROL_FOLLOWING_RASFF_NOTIFICATION
+whistleblower information,47,WHISTLEBLOWER_INFORMATION
+request/information through AAC/FF,5,REQUEST
+request / information through AAC/FF,4,REQUEST
+request / information through AAC,2,REQUEST

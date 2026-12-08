@@ -1,0 +1,45 @@
+raw_hazard_category,record_count,hazard_class,is_pesticide_hazard
+pathogenic micro-organisms,19840,PATHOGENIC_MICRO-ORGANISMS,False
+mycotoxins,16741,MYCOTOXINS,False
+,14278,UNSPECIFIED,False
+pesticide residues,13336,PESTICIDES,True
+composition,5432,COMPOSITION,False
+migration,4589,MIGRATION,False
+metals,4566,METALS,False
+food additives and flavourings,4021,FOOD_ADDITIVES_AND_FLAVOURINGS,False
+residues of veterinary medicinal products,2958,RESIDUES_OF_VETERINARY_MEDICINAL_PRODUCTS,False
+allergens,2686,ALLERGENS,False
+microbial contaminants (other),2609,MICROBIAL_CONTAMINANTS_(OTHER),False
+foreign bodies,2516,FOREIGN_BODIES,False
+adulteration / fraud,2038,ADULTERATION_/_FRAUD,False
+environmental pollutants,1965,ENVIRONMENTAL_POLLUTANTS,False
+poor or insufficient controls,1695,POOR_OR_INSUFFICIENT_CONTROLS,False
+natural toxins (other),1259,NATURAL_TOXINS_(OTHER),False
+organoleptic aspects,1147,ORGANOLEPTIC_ASPECTS,False
+novel food,1096,NOVEL_FOOD,False
+parasitic infestation,893,PARASITIC_INFESTATION,False
+biological contaminants (other),869,BIOLOGICAL_CONTAMINANTS_(OTHER),False
+genetically modified food or feed,861,GENETICALLY_MODIFIED_FOOD_OR_FEED,False
+radiation,659,RADIATION,False
+labelling absent/incomplete/incorrect,527,LABELLING_ABSENT/INCOMPLETE/INCORRECT,False
+not determined / other,502,NOT_DETERMINED_/_OTHER,False
+industrial contaminants,487,INDUSTRIAL_CONTAMINANTS,False
+packaging defective / incorrect,476,PACKAGING_DEFECTIVE_/_INCORRECT,False
+biological contaminants,449,BIOLOGICAL_CONTAMINANTS,False
+TSEs,247,TSES,False
+feed additives,208,FEED_ADDITIVES,False
+process contaminants,206,PROCESS_CONTAMINANTS,False
+non-pathogenic micro-organisms,200,NON-PATHOGENIC_MICRO-ORGANISMS,False
+foreign bodies / physical danger,110,FOREIGN_BODIES_/_PHYSICAL_DANGER,False
+genetically modified,106,GENETICALLY_MODIFIED,False
+chemical contamination (other),100,CHEMICAL_CONTAMINATION_(OTHER),False
+lacking or improper documentation or controls,96,LACKING_OR_IMPROPER_DOCUMENTATION_OR_CONTROLS,False
+faulty labelling or claims,73,FAULTY_LABELLING_OR_CLAIMS,False
+not determined (other),47,NOT_DETERMINED_(OTHER),False
+GMO / novel food,41,GMO_/_NOVEL_FOOD,False
+organoleptic non-compliance,33,ORGANOLEPTIC_NON-COMPLIANCE,False
+fraud investigation,32,FRAUD_INVESTIGATION,False
+chemical contaminants (other),26,CHEMICAL_CONTAMINANTS_(OTHER),False
+faulty processing or storage conditions,6,FAULTY_PROCESSING_OR_STORAGE_CONDITIONS,False
+non-compliant composition,2,NON-COMPLIANT_COMPOSITION,False
+outbreak/poisoning investigation,2,OUTBREAK/POISONING_INVESTIGATION,False

@@ -1,0 +1,3 @@
+evaluation,above_mrl,non_compliant,is_legal_exceedance,is_numeric_above_mrl
+greater than maximum permissible quantities,1.0,1.0,True,True
+Compliant due to measurement uncertainty,1.0,0.0,False,True

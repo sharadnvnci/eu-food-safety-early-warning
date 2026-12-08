@@ -44,3 +44,45 @@ CREATE TABLE IF NOT EXISTS integrated.efsa_hs_crosswalk (
     mapping_method  TEXT NOT NULL,
     UNIQUE (raw_food_label, source_system)
 );
+
+-- 1. Rebuild integrated.dim_commodity at hs4_code PK (Chapters 06-14 + is_nut_or_oilseed)
+DROP TABLE IF EXISTS integrated.efsa_hs_crosswalk CASCADE;
+DROP TABLE IF EXISTS integrated.dim_commodity CASCADE;
+
+CREATE TABLE integrated.dim_commodity (
+    hs4_code                VARCHAR(4) PRIMARY KEY,
+    hs2_code                VARCHAR(2) NOT NULL,
+    commodity_description   TEXT NOT NULL,
+    is_nut_or_oilseed       BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE INDEX idx_dim_commodity_hs2 ON integrated.dim_commodity (hs2_code);
+
+-- 2. Rebuild integrated.efsa_hs_crosswalk with reg396_code -> hs4_code / hs2_code
+CREATE TABLE integrated.efsa_hs_crosswalk (
+    crosswalk_id    SERIAL PRIMARY KEY,
+    reg396_code     TEXT,
+    raw_food_label  TEXT NOT NULL,
+    source_system   TEXT NOT NULL,
+    hs4_code        VARCHAR(4) NOT NULL REFERENCES integrated.dim_commodity(hs4_code),
+    hs2_code        VARCHAR(2) NOT NULL,
+    mapping_method  TEXT NOT NULL,
+    UNIQUE (raw_food_label, source_system)
+);
+
+-- Check which EU27 member is missing (standard 27 ISO-2 codes)
+SELECT iso2_code, country_name, is_eu_member
+FROM integrated.dim_country
+WHERE iso2_code IN (
+    'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU',
+    'IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE'
+)
+AND is_eu_member = FALSE;
+
+UPDATE integrated.dim_country
+SET is_eu_member = TRUE
+WHERE iso2_code = 'GR';
+
+SELECT COUNT(*) AS eu27_count
+FROM integrated.dim_country
+WHERE is_eu_member = TRUE;

@@ -31,3 +31,12 @@
    ```bash
    pg_restore -U postgres -h localhost -d food_safety_ai --no-owner --no-privileges "data/db_dumps/food_safety_ai_pg.dump"
    ```
+
+# EU Food Safety dashboard
+Place the dashboard folder inside the existing project root alongside data/ and notebooks/.
+Run notebooks 01–10 first. From the project root:
+
+    python -m pip install -r dashboard/requirements.txt
+    python -m streamlit run dashboard/app.py
+
+Optional PostgreSQL: set FOOD_SAFETY_DB_URL in the shell (same connection as Notebook 10), and enable database persistence in Notebook 10. The app reads the frozen model/configuration and falls back to CSV. No credentials are embedded. The dashboard shows retrospective 2025 estimates, not live forecasts.

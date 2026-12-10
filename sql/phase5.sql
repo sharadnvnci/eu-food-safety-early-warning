@@ -55,10 +55,11 @@ SELECT
             4
         )
         ELSE NULL
-    END AS pest_3yr_growth_pct,
+    END,
     is_imputed
 FROM locf_fao
 WHERE year BETWEEN 2018 AND 2026;
+
 
 -- =========================================================================
 -- 2. integrated.fact_trade_quarterly (Active Route x Quarter Spine + 0 backfill)
@@ -87,9 +88,9 @@ SELECT
     ar.origin_country_iso,
     ar.hs2_code,
     dt.year_quarter,
-    COALESCE(ROUND(at.qty_100kg, 2), 0.00) AS import_qty_100kg,
-    COALESCE(ROUND(at.val_eur, 2), 0.00) AS import_val_eur,
-    (COALESCE(at.qty_100kg, 0) > 0 OR COALESCE(at.val_eur, 0) > 0) AS is_active_route
+    COALESCE(ROUND(at.qty_100kg, 2), 0.00),
+    COALESCE(ROUND(at.val_eur, 2), 0.00),
+    (COALESCE(at.qty_100kg, 0) > 0 OR COALESCE(at.val_eur, 0) > 0)
 FROM active_routes ar
 CROSS JOIN integrated.dim_time dt
 LEFT JOIN agg_trade at
@@ -129,13 +130,13 @@ INSERT INTO integrated.fact_efsa_annual (
     origin_country_iso, hs2_code, report_year, objective_samples, near_miss_rate, non_compliant_rate, max_border_freq_pct
 )
 SELECT
-    COALESCE(ex.origin_country_iso, bc.origin_country_iso) AS origin_country_iso,
-    COALESCE(ex.hs2_code, bc.hs2_code) AS hs2_code,
-    COALESCE(ex.report_year, bc.report_year) AS report_year,
-    COALESCE(ex.objective_samples, 0) AS objective_samples,
+    COALESCE(ex.origin_country_iso, bc.origin_country_iso),
+    COALESCE(ex.hs2_code, bc.hs2_code),
+    COALESCE(ex.report_year, bc.report_year),
+    COALESCE(ex.objective_samples, 0),
     ex.near_miss_rate,
     ex.non_compliant_rate,
-    COALESCE(bc.max_border_freq_pct, 0.00) AS max_border_freq_pct
+    COALESCE(bc.max_border_freq_pct, 0.00)
 FROM efsa_exc_agg ex
 FULL OUTER JOIN efsa_bc_agg bc
     ON ex.origin_country_iso = bc.origin_country_iso
@@ -154,9 +155,9 @@ SELECT
     origin_country_iso,
     hs2_code,
     year_quarter,
-    COUNT(*) FILTER (WHERE is_pesticide_hazard = TRUE) AS pest_alert_count,
-    COUNT(*) AS all_alert_count,
-    0 AS border_rejection_count
+    COUNT(*) FILTER (WHERE is_pesticide_hazard = TRUE),
+    COUNT(*),
+    COUNT(*) FILTER (WHERE notification_type ILIKE '%border rejection%')
 FROM staging.rasff_alerts
 GROUP BY origin_country_iso, hs2_code, year_quarter;
 
@@ -189,13 +190,10 @@ WITH base_spine AS (
 windowed_features AS (
     SELECT
         b.*,
-        -- X1: RASFF Lags (t-1 and trailing 4 quarters t-1..t-4)
         COALESCE(LAG(b.pest_alert_count, 1) OVER w, 0) AS rasff_pest_alerts_lag1,
         COALESCE(SUM(b.pest_alert_count) OVER (PARTITION BY b.origin_country_iso, b.hs2_code ORDER BY b.year, b.quarter ROWS BETWEEN 4 PRECEDING AND 1 PRECEDING), 0) AS rasff_pest_alerts_lag4_sum,
         COALESCE(SUM(b.all_alert_count) OVER (PARTITION BY b.origin_country_iso, b.hs2_code ORDER BY b.year, b.quarter ROWS BETWEEN 4 PRECEDING AND 1 PRECEDING), 0) AS rasff_all_alerts_lag4_sum,
         COALESCE(SUM(b.border_rejection_count) OVER (PARTITION BY b.origin_country_iso, b.hs2_code ORDER BY b.year, b.quarter ROWS BETWEEN 4 PRECEDING AND 1 PRECEDING), 0) AS rasff_border_rejections_lag4_sum,
-
-        -- X2: Eurostat Trade Lags & Surges
         COALESCE(LAG(b.import_qty_100kg, 1) OVER w, 0.00) AS trade_qty_lag1,
         LAG(b.import_qty_100kg, 2) OVER w AS trade_qty_lag2,
         LAG(b.import_qty_100kg, 5) OVER w AS trade_qty_lag5,
@@ -218,45 +216,28 @@ SELECT
     wf.year,
     wf.quarter,
     wf.split_role,
-    CASE WHEN wf.pest_alert_count >= 1 THEN 1 ELSE 0 END AS target_pest_alert_flag,
-    wf.pest_alert_count AS target_pest_alert_count,
-    CASE WHEN wf.all_alert_count >= 1 THEN 1 ELSE 0 END AS target_all_alert_flag,
+    CASE WHEN wf.pest_alert_count >= 1 THEN 1 ELSE 0 END,
+    wf.pest_alert_count,
+    CASE WHEN wf.all_alert_count >= 1 THEN 1 ELSE 0 END,
     wf.rasff_pest_alerts_lag1,
     wf.rasff_pest_alerts_lag4_sum,
     wf.rasff_all_alerts_lag4_sum,
     wf.rasff_border_rejections_lag4_sum,
     wf.trade_qty_lag1,
-    CASE
-        WHEN wf.trade_qty_lag2 > 0
-        THEN ROUND(((wf.trade_qty_lag1 - wf.trade_qty_lag2) / wf.trade_qty_lag2) * 100.0, 4)
-        ELSE NULL
-    END AS trade_qoq_surge_pct,
-    CASE
-        WHEN wf.trade_qty_lag5 > 0
-        THEN ROUND(((wf.trade_qty_lag1 - wf.trade_qty_lag5) / wf.trade_qty_lag5) * 100.0, 4)
-        ELSE NULL
-    END AS trade_yoy_surge_pct,
-    -- 100kg units / 10 = tonnes -> / 10000 = 1,000 tonnes
-    CASE
-        WHEN (wf.trade_qty_lag4_sum / 10000.0) > 0
-        THEN ROUND(wf.rasff_pest_alerts_lag4_sum / (wf.trade_qty_lag4_sum / 10000.0), 6)
-        ELSE 0.000000
-    END AS alerts_per_1000t_lag4,
-
-    -- X3: EFSA Structural (latest report_year <= wf.year - 1)
-    efsa_lag.near_miss_rate AS efsa_near_miss_rate_lag,
-    efsa_lag.non_compliant_rate AS efsa_non_compliant_rate_lag,
-    COALESCE(efsa_lag.max_border_freq_pct, 0.00) AS efsa_border_freq_pct_lag,
-    CASE WHEN efsa_lag.report_year IS NULL THEN 1 ELSE 0 END AS efsa_is_missing,
-
-    -- X4: FAOSTAT Upstream (latest year <= wf.year - 1)
-    fao_lag.pesticide_kg_per_ha AS faostat_pest_kg_per_ha_lag,
-    fao_lag.pesticide_total_tonnes AS faostat_pest_tonnes_lag,
-    fao_lag.pest_3yr_growth_pct AS faostat_pest_3yr_growth_pct,
-    CASE WHEN fao_lag.year IS NULL THEN 1 ELSE 0 END AS faostat_is_missing
+    CASE WHEN wf.trade_qty_lag2 > 0 THEN ROUND(((wf.trade_qty_lag1 - wf.trade_qty_lag2) / wf.trade_qty_lag2) * 100.0, 4) ELSE NULL END,
+    CASE WHEN wf.trade_qty_lag5 > 0 THEN ROUND(((wf.trade_qty_lag1 - wf.trade_qty_lag5) / wf.trade_qty_lag5) * 100.0, 4) ELSE NULL END,
+    CASE WHEN (wf.trade_qty_lag4_sum / 10000.0) > 0 THEN ROUND(wf.rasff_pest_alerts_lag4_sum / (wf.trade_qty_lag4_sum / 10000.0), 6) ELSE 0.000000 END,
+    efsa_lag.near_miss_rate,
+    efsa_lag.non_compliant_rate,
+    COALESCE(efsa_lag.max_border_freq_pct, 0.00),
+    CASE WHEN efsa_lag.near_miss_rate IS NULL AND efsa_lag.non_compliant_rate IS NULL THEN 1 ELSE 0 END,
+    fao_lag.pesticide_kg_per_ha,
+    fao_lag.pesticide_total_tonnes,
+    fao_lag.pest_3yr_growth_pct,
+    CASE WHEN fao_lag.pesticide_kg_per_ha IS NULL AND fao_lag.pesticide_total_tonnes IS NULL THEN 1 ELSE 0 END
 FROM windowed_features wf
 LEFT JOIN LATERAL (
-    SELECT report_year, near_miss_rate, non_compliant_rate, max_border_freq_pct
+    SELECT near_miss_rate, non_compliant_rate, max_border_freq_pct
     FROM integrated.fact_efsa_annual fe
     WHERE fe.origin_country_iso = wf.origin_country_iso
       AND fe.hs2_code = wf.hs2_code
@@ -265,13 +246,14 @@ LEFT JOIN LATERAL (
     LIMIT 1
 ) efsa_lag ON TRUE
 LEFT JOIN LATERAL (
-    SELECT year, pesticide_kg_per_ha, pesticide_total_tonnes, pest_3yr_growth_pct
+    SELECT pesticide_kg_per_ha, pesticide_total_tonnes, pest_3yr_growth_pct
     FROM integrated.fact_faostat_annual ff
     WHERE ff.country_iso = wf.origin_country_iso
       AND ff.year <= wf.year - 1
     ORDER BY ff.year DESC
     LIMIT 1
-) fao_lag ON TRUE;
+) fao_lag ON TRUE
+WHERE wf.split_role = 'WARMUP' OR wf.trade_qty_lag4_sum > 0;
 
 -- Phase 5 Verification Query
 SELECT

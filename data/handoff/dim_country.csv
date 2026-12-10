@@ -1,0 +1,251 @@
+origin_country_iso,country_name_en,continent,is_eu_member
+ABW,Aruba,America,False
+AFG,Afghanistan,Asia,False
+AGO,Angola,Africa,False
+AIA,Anguilla,America,False
+ALA,Åland Islands,Europe,False
+ALB,Albania,Europe,False
+AND,Andorra,Europe,False
+ARE,United Arab Emirates,Asia,False
+ARG,Argentina,America,False
+ARM,Armenia,Asia,False
+ASM,American Samoa,Oceania,False
+ATA,Antarctica,Antarctica,False
+ATF,French Southern Territories,Africa,False
+ATG,Antigua and Barbuda,America,False
+AUS,Australia,Oceania,False
+AUT,Austria,Europe,True
+AZE,Azerbaijan,Asia,False
+BDI,Burundi,Africa,False
+BEL,Belgium,Europe,True
+BEN,Benin,Africa,False
+BES,"Bonaire, Saint Eustatius and Saba",America,False
+BFA,Burkina Faso,Africa,False
+BGD,Bangladesh,Asia,False
+BGR,Bulgaria,Europe,True
+BHR,Bahrain,Asia,False
+BHS,Bahamas,America,False
+BIH,Bosnia and Herzegovina,Europe,False
+BLM,St. Barths,America,False
+BLR,Belarus,Europe,False
+BLZ,Belize,America,False
+BMU,Bermuda,America,False
+BOL,Bolivia,America,False
+BRA,Brazil,America,False
+BRB,Barbados,America,False
+BRN,Brunei Darussalam,Asia,False
+BTN,Bhutan,Asia,False
+BVT,Bouvet Island,Antarctica,False
+BWA,Botswana,Africa,False
+CAF,Central African Republic,Africa,False
+CAN,Canada,America,False
+CCK,Cocos (Keeling) Islands,Asia,False
+CHE,Switzerland,Europe,False
+CHL,Chile,America,False
+CHN,China,Asia,False
+CIV,Côte d'Ivoire,Africa,False
+CMR,Cameroon,Africa,False
+COD,DR Congo,Africa,False
+COG,Congo Republic,Africa,False
+COK,Cook Islands,Oceania,False
+COL,Colombia,America,False
+COM,Comoros,Africa,False
+CPV,Cabo Verde,Africa,False
+CRI,Costa Rica,America,False
+CUB,Cuba,America,False
+CUW,Curaçao,America,False
+CXR,Christmas Island,Asia,False
+CYM,Cayman Islands,America,False
+CYP,Cyprus,Asia,True
+CZE,Czechia,Europe,True
+DEU,Germany,Europe,True
+DJI,Djibouti,Africa,False
+DMA,Dominica,America,False
+DNK,Denmark,Europe,True
+DOM,Dominican Republic,America,False
+DZA,Algeria,Africa,False
+ECU,Ecuador,America,False
+EGY,Egypt,Africa,False
+ERI,Eritrea,Africa,False
+ESH,Western Sahara,Africa,False
+ESP,Spain,Europe,True
+EST,Estonia,Europe,True
+ETH,Ethiopia,Africa,False
+FIN,Finland,Europe,True
+FJI,Fiji,Oceania,False
+FLK,Falkland Islands,America,False
+FRA,France,Europe,True
+FRO,Faroe Islands,Europe,False
+FSM,"Micronesia, Fed. Sts.",Oceania,False
+GAB,Gabon,Africa,False
+GBR,United Kingdom,Europe,False
+GEO,Georgia,Asia,False
+GGY,Guernsey,Europe,False
+GHA,Ghana,Africa,False
+GIB,Gibraltar,Europe,False
+GIN,Guinea,Africa,False
+GLP,Guadeloupe,America,False
+GMB,Gambia,Africa,False
+GNB,Guinea-Bissau,Africa,False
+GNQ,Equatorial Guinea,Africa,False
+GRC,Greece,Europe,True
+GRD,Grenada,America,False
+GRL,Greenland,America,False
+GTM,Guatemala,America,False
+GUF,French Guiana,America,False
+GUM,Guam,Oceania,False
+GUY,Guyana,America,False
+HKG,Hong Kong,Asia,False
+HMD,Heard and McDonald Islands,Antarctica,False
+HND,Honduras,America,False
+HRV,Croatia,Europe,True
+HTI,Haiti,America,False
+HUN,Hungary,Europe,True
+IDN,Indonesia,Asia,False
+IMN,Isle of Man,Europe,False
+IND,India,Asia,False
+IOT,British Indian Ocean Territory,Africa,False
+IRL,Ireland,Europe,True
+IRN,Iran,Asia,False
+IRQ,Iraq,Asia,False
+ISL,Iceland,Europe,False
+ISR,Israel,Asia,False
+ITA,Italy,Europe,True
+JAM,Jamaica,America,False
+JEY,Jersey,Europe,False
+JOR,Jordan,Asia,False
+JPN,Japan,Asia,False
+KAZ,Kazakhstan,Asia,False
+KEN,Kenya,Africa,False
+KGZ,Kyrgyzstan,Asia,False
+KHM,Cambodia,Asia,False
+KIR,Kiribati,Oceania,False
+KNA,St. Kitts and Nevis,America,False
+KOR,South Korea,Asia,False
+KWT,Kuwait,Asia,False
+LAO,Laos,Asia,False
+LBN,Lebanon,Asia,False
+LBR,Liberia,Africa,False
+LBY,Libya,Africa,False
+LCA,St. Lucia,America,False
+LIE,Liechtenstein,Europe,False
+LKA,Sri Lanka,Asia,False
+LSO,Lesotho,Africa,False
+LTU,Lithuania,Europe,True
+LUX,Luxembourg,Europe,True
+LVA,Latvia,Europe,True
+MAC,Macau,Asia,False
+MAF,Saint-Martin,America,False
+MAR,Morocco,Africa,False
+MCO,Monaco,Europe,False
+MDA,Moldova,Europe,False
+MDG,Madagascar,Africa,False
+MDV,Maldives,Asia,False
+MEX,Mexico,America,False
+MHL,Marshall Islands,Oceania,False
+MKD,North Macedonia,Europe,False
+MLI,Mali,Africa,False
+MLT,Malta,Europe,True
+MMR,Myanmar,Asia,False
+MNE,Montenegro,Europe,False
+MNG,Mongolia,Asia,False
+MNP,Northern Mariana Islands,Oceania,False
+MOZ,Mozambique,Africa,False
+MRT,Mauritania,Africa,False
+MSR,Montserrat,America,False
+MTQ,Martinique,America,False
+MUS,Mauritius,Africa,False
+MWI,Malawi,Africa,False
+MYS,Malaysia,Asia,False
+MYT,Mayotte,Africa,False
+NAM,Namibia,Africa,False
+NCL,New Caledonia,Oceania,False
+NER,Niger,Africa,False
+NFK,Norfolk Island,Oceania,False
+NGA,Nigeria,Africa,False
+NIC,Nicaragua,America,False
+NIU,Niue,Oceania,False
+NLD,Netherlands,Europe,True
+NOR,Norway,Europe,False
+NPL,Nepal,Asia,False
+NRU,Nauru,Oceania,False
+NZL,New Zealand,Oceania,False
+OMN,Oman,Asia,False
+PAK,Pakistan,Asia,False
+PAN,Panama,America,False
+PCN,Pitcairn,Oceania,False
+PER,Peru,America,False
+PHL,Philippines,Asia,False
+PLW,Palau,Oceania,False
+PNG,Papua New Guinea,Oceania,False
+POL,Poland,Europe,True
+PRI,Puerto Rico,America,False
+PRK,North Korea,Asia,False
+PRT,Portugal,Europe,True
+PRY,Paraguay,America,False
+PSE,Palestine,Asia,False
+PYF,French Polynesia,Oceania,False
+QAT,Qatar,Asia,False
+REU,Réunion,Africa,False
+ROU,Romania,Europe,True
+RUS,Russia,Europe,False
+RWA,Rwanda,Africa,False
+SAU,Saudi Arabia,Asia,False
+SDN,Sudan,Africa,False
+SEN,Senegal,Africa,False
+SGP,Singapore,Asia,False
+SGS,South Georgia and South Sandwich Is.,Antarctica,False
+SHN,St. Helena,Africa,False
+SJM,Svalbard and Jan Mayen Islands,Europe,False
+SLB,Solomon Islands,Oceania,False
+SLE,Sierra Leone,Africa,False
+SLV,El Salvador,America,False
+SMR,San Marino,Europe,False
+SOM,Somalia,Africa,False
+SPM,St. Pierre and Miquelon,America,False
+SRB,Serbia,Europe,False
+SSD,South Sudan,Africa,False
+STP,Sao Tome and Principe,Africa,False
+SUR,Suriname,America,False
+SVK,Slovakia,Europe,True
+SVN,Slovenia,Europe,True
+SWE,Sweden,Europe,True
+SWZ,Eswatini,Africa,False
+SXM,Sint Maarten,America,False
+SYC,Seychelles,Africa,False
+SYR,Syria,Asia,False
+TCA,Turks and Caicos Islands,America,False
+TCD,Chad,Africa,False
+TGO,Togo,Africa,False
+THA,Thailand,Asia,False
+TJK,Tajikistan,Asia,False
+TKL,Tokelau,Oceania,False
+TKM,Turkmenistan,Asia,False
+TLS,Timor-Leste,Asia,False
+TON,Tonga,Oceania,False
+TTO,Trinidad and Tobago,America,False
+TUN,Tunisia,Africa,False
+TUR,Türkiye,Asia,False
+TUV,Tuvalu,Oceania,False
+TWN,Taiwan,Asia,False
+TZA,Tanzania,Africa,False
+UGA,Uganda,Africa,False
+UKR,Ukraine,Europe,False
+UMI,United States Minor Outlying Islands,Oceania,False
+URY,Uruguay,America,False
+USA,United States,America,False
+UZB,Uzbekistan,Asia,False
+VAT,Vatican,Europe,False
+VCT,St. Vincent and the Grenadines,America,False
+VEN,Venezuela,America,False
+VGB,British Virgin Islands,America,False
+VIR,United States Virgin Islands,America,False
+VNM,Vietnam,Asia,False
+VUT,Vanuatu,Oceania,False
+WLF,Wallis and Futuna Islands,Oceania,False
+WSM,Samoa,Oceania,False
+XKX,Kosovo,Europe,False
+YEM,Yemen,Asia,False
+ZAF,South Africa,Africa,False
+ZMB,Zambia,Africa,False
+ZWE,Zimbabwe,Africa,False

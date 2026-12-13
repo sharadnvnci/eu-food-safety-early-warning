@@ -1,0 +1,19 @@
+Dataset,Attribute,Current Type,Expected Type,Status
+FAOSTAT,raw_id,int64,int64,PASS
+FAOSTAT,batch_id,int64,int64,PASS
+FAOSTAT,Domain Code,Not available,string,COLUMN MISSING
+FAOSTAT,Domain,Not available,string,COLUMN MISSING
+FAOSTAT,Area Code,string,string,PASS
+FAOSTAT,Area Code (M49),string,string,PASS
+FAOSTAT,Area,string,string,PASS
+FAOSTAT,Element Code,string,string,PASS
+FAOSTAT,Element,string,string,PASS
+FAOSTAT,Item Code,string,string,PASS
+FAOSTAT,Item,string,string,PASS
+FAOSTAT,Year Code,Int64,Int64,PASS
+FAOSTAT,Year,Int64,Int64,PASS
+FAOSTAT,Unit,string,string,PASS
+FAOSTAT,Value,Float64,Float64,PASS
+FAOSTAT,Flag,string,string,PASS
+FAOSTAT,Flag Description,Not available,string,COLUMN MISSING
+FAOSTAT,Note,string,string,PASS

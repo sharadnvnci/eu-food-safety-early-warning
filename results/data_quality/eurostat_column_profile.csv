@@ -1,0 +1,13 @@
+Column,Data Type,Missing Count,Missing Percentage,Unique Values
+raw_id,int64,0,0.0,5648
+batch_id,int64,0,0.0,1
+flow,str,0,0.0,1
+freq,str,0,0.0,1
+partner,str,0,0.0,10
+product,str,0,0.0,5
+DATAFLOW,str,0,0.0,1
+reporter,str,0,0.0,1
+OBS_VALUE,str,0,0.0,5384
+indicators,str,0,0.0,2
+LAST UPDATE,str,0,0.0,1
+TIME_PERIOD,str,0,0.0,72

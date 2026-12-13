@@ -1,0 +1,3 @@
+Dataset,Records Before,Records After,Records Lost,Missing Before,Missing After,New Missing Values,Conversion Errors,Record Integrity,Missing Value Reconciliation
+FAOSTAT,104650,104650,0,86232,86232,0,0,PASS,PASS
+Eurostat,5648,5648,0,0,0,0,0,PASS,PASS

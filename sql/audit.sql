@@ -139,3 +139,37 @@ UNION ALL
 SELECT 'border_rejections_kept', COUNT(*)
 FROM analytics.mart_quarterly_risk
 WHERE rasff_border_rejections_lag4_sum > 0;
+
+-- Count how many raw border-control rows loaded for each year.
+SELECT
+    report_year,
+    COUNT(*) AS raw_rows
+FROM raw.raw_efsa_border_controls
+GROUP BY report_year
+ORDER BY report_year;
+
+-- Show the exact 2024 border-check text for Brazil, Turkey, and India.
+SELECT
+    report_year,
+    "Country of origin" AS country,
+    "Food name (code) in food classification under Reg. (EC) No. 396" AS food,
+    "Frequency1 (%)" AS raw_freq
+FROM raw.raw_efsa_border_controls
+WHERE report_year = 2024
+  AND (
+      "Country of origin" ILIKE '%Brazil%'
+      OR "Country of origin" ILIKE '%Tur%'
+      OR "Country of origin" ILIKE '%India%'
+  )
+ORDER BY 2, 3;
+
+-- Show all 2022 rows (to check empty %) plus 2024 Turkey (spelled Türkiye).
+SELECT
+    report_year,
+    "Country of origin" AS country,
+    "Food name (code) in food classification under Reg. (EC) No. 396" AS food,
+    "Frequency1 (%)" AS raw_freq
+FROM raw.raw_efsa_border_controls
+WHERE report_year = 2022
+   OR (report_year = 2024 AND "Country of origin" ILIKE '%T%rk%')
+ORDER BY 1, 2, 3;

@@ -1,0 +1,13 @@
+Dataset,Attribute,Current Type,Expected Type,Status
+Eurostat,raw_id,int64,int64,PASS
+Eurostat,batch_id,int64,int64,PASS
+Eurostat,DATAFLOW,string,string,PASS
+Eurostat,LAST UPDATE,datetime64[us],datetime64[ns],CONVERSION REQUIRED
+Eurostat,freq,string,string,PASS
+Eurostat,reporter,string,string,PASS
+Eurostat,partner,string,string,PASS
+Eurostat,product,string,string,PASS
+Eurostat,flow,string,string,PASS
+Eurostat,indicators,string,string,PASS
+Eurostat,TIME_PERIOD,datetime64[us],datetime64[ns],CONVERSION REQUIRED
+Eurostat,OBS_VALUE,Float64,Float64,PASS

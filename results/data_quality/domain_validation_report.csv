@@ -1,0 +1,24 @@
+Dataset,Rule ID,Attribute,Validation Rule,Severity,Total Records,Affected Records,Affected Percentage,Status
+FAOSTAT,F01,Area Code,Missing area code,Critical,104650,0,0.0,PASS
+FAOSTAT,F02,Area Code (M49),Missing or non-standard M49 code,Warning,104650,104650,100.0,REVIEW
+FAOSTAT,F03,Area,Missing area name,Warning,104650,0,0.0,PASS
+FAOSTAT,F09,Item Code,Missing pesticide item code,Critical,104650,0,0.0,PASS
+FAOSTAT,F10,Element Code,Missing measurement element code,Critical,104650,0,0.0,PASS
+FAOSTAT,F04,Year,Missing or out-of-range observation year,Critical,104650,0,0.0,PASS
+FAOSTAT,F05,Year Code,Year Code and Year are inconsistent,Critical,104650,0,0.0,PASS
+FAOSTAT,F06,Value,Negative pesticide usage measurement,Critical,104650,0,0.0,PASS
+FAOSTAT,F07,Value,Missing pesticide usage measurement,Critical,104650,17,0.0162,REVIEW
+FAOSTAT,F08,Unit,Missing measurement unit,Critical,104650,0,0.0,PASS
+FAOSTAT,F11,Flag,Missing source quality flag,Warning,104650,0,0.0,PASS
+Eurostat,E01,freq,Outside monthly frequency scope,Scope,5648,0,0.0,PASS
+Eurostat,E02,reporter,Outside EU27 reporter scope,Scope,5648,0,0.0,PASS
+Eurostat,E05,flow,Outside import trade scope,Scope,5648,0,0.0,PASS
+Eurostat,E06,indicators,Outside selected measurement indicators,Scope,5648,0,0.0,PASS
+Eurostat,E12,product,Outside selected plant-product categories,Scope,5648,0,0.0,PASS
+Eurostat,E03,partner,Missing trading partner,Critical,5648,0,0.0,PASS
+Eurostat,E04,product,Missing product classification code,Critical,5648,0,0.0,PASS
+Eurostat,E07,TIME_PERIOD,Missing or invalid monthly period,Critical,5648,0,0.0,PASS
+Eurostat,E08,TIME_PERIOD,Outside research observation period,Scope,5648,0,0.0,PASS
+Eurostat,E11,LAST UPDATE,Source update precedes observation period,Warning,5648,0,0.0,PASS
+Eurostat,E09,OBS_VALUE,Negative trade measurement,Critical,5648,0,0.0,PASS
+Eurostat,E10,OBS_VALUE,Missing trade measurement,Critical,5648,0,0.0,PASS

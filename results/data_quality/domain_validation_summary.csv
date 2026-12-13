@@ -1,0 +1,8 @@
+Dataset,Severity,Status,Validation Rules
+Eurostat,Critical,PASS,5
+Eurostat,Scope,PASS,6
+Eurostat,Warning,PASS,1
+FAOSTAT,Critical,PASS,7
+FAOSTAT,Critical,REVIEW,1
+FAOSTAT,Warning,PASS,2
+FAOSTAT,Warning,REVIEW,1

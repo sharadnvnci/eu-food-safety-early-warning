@@ -21,8 +21,6 @@ CREATE TABLE IF NOT EXISTS raw.ingestion_log (
     error_message TEXT
 );
 
-
-
 CREATE UNIQUE INDEX IF NOT EXISTS
     uq_completed_ingestion
 ON raw.ingestion_log (
@@ -30,27 +28,6 @@ ON raw.ingestion_log (
     file_checksum
 )
 WHERE status = 'COMPLETED';
-
-
-
-CREATE TABLE IF NOT EXISTS raw.rasff_notifications (
-    raw_id BIGINT GENERATED ALWAYS AS IDENTITY
-        PRIMARY KEY,
-
-    batch_id BIGINT NOT NULL
-        REFERENCES raw.ingestion_log(batch_id),
-
-    source_row_number BIGINT NOT NULL
-        CHECK (source_row_number > 0),
-
-    source_record JSONB NOT NULL,
-
-    loaded_at TIMESTAMPTZ NOT NULL
-        DEFAULT CURRENT_TIMESTAMP,
-
-    UNIQUE (batch_id, source_row_number)
-);
-
 
 CREATE TABLE IF NOT EXISTS raw.eurostat_trade (
     raw_id BIGINT GENERATED ALWAYS AS IDENTITY
@@ -70,28 +47,6 @@ CREATE TABLE IF NOT EXISTS raw.eurostat_trade (
     UNIQUE (batch_id, source_row_number)
 );
 
-
-
-CREATE TABLE IF NOT EXISTS raw.efsa_monitoring (
-    raw_id BIGINT GENERATED ALWAYS AS IDENTITY
-        PRIMARY KEY,
-
-    batch_id BIGINT NOT NULL
-        REFERENCES raw.ingestion_log(batch_id),
-
-    source_row_number BIGINT NOT NULL
-        CHECK (source_row_number > 0),
-
-    source_record JSONB NOT NULL,
-
-    loaded_at TIMESTAMPTZ NOT NULL
-        DEFAULT CURRENT_TIMESTAMP,
-
-    UNIQUE (batch_id, source_row_number)
-);
-
-
-
 CREATE TABLE IF NOT EXISTS raw.faostat_pesticides (
     raw_id BIGINT GENERATED ALWAYS AS IDENTITY
         PRIMARY KEY,
@@ -110,8 +65,6 @@ CREATE TABLE IF NOT EXISTS raw.faostat_pesticides (
     UNIQUE (batch_id, source_row_number)
 );
 
-
-
 ALTER TABLE raw.ingestion_log
 OWNER TO food_safety_user;
 
@@ -121,13 +74,8 @@ OWNER TO food_safety_user;
 ALTER TABLE raw.eurostat_trade
 OWNER TO food_safety_user;
 
-ALTER TABLE raw.efsa_monitoring
-OWNER TO food_safety_user;
-
 ALTER TABLE raw.faostat_pesticides
 OWNER TO food_safety_user;
-
-
 
 SELECT
     table_schema,
@@ -136,7 +84,6 @@ FROM information_schema.tables
 WHERE table_schema = 'raw'
     AND table_type = 'BASE TABLE'
 ORDER BY table_name;
-
 
 SELECT
     table_name,

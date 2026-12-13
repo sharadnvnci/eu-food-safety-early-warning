@@ -1,0 +1,16 @@
+Dataset,Attribute,Before Conversion,After Conversion,Status
+FAOSTAT,raw_id,int64,int64,UNCHANGED
+FAOSTAT,batch_id,int64,int64,UNCHANGED
+FAOSTAT,Area,str,string,CONVERTED
+FAOSTAT,Flag,str,string,CONVERTED
+FAOSTAT,Item,str,string,CONVERTED
+FAOSTAT,Note,str,string,CONVERTED
+FAOSTAT,Unit,str,string,CONVERTED
+FAOSTAT,Year,str,Int64,CONVERTED
+FAOSTAT,Value,str,Float64,CONVERTED
+FAOSTAT,Element,str,string,CONVERTED
+FAOSTAT,Area Code,str,string,CONVERTED
+FAOSTAT,Item Code,str,string,CONVERTED
+FAOSTAT,Year Code,str,Int64,CONVERTED
+FAOSTAT,Element Code,str,string,CONVERTED
+FAOSTAT,Area Code (M49),str,string,CONVERTED

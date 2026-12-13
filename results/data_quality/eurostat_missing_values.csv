@@ -1,0 +1,13 @@
+Dataset,Attribute,Total Records,Missing Count,Missing Percentage,Available Count
+Eurostat,raw_id,5648,0,0.0,5648
+Eurostat,batch_id,5648,0,0.0,5648
+Eurostat,flow,5648,0,0.0,5648
+Eurostat,freq,5648,0,0.0,5648
+Eurostat,partner,5648,0,0.0,5648
+Eurostat,product,5648,0,0.0,5648
+Eurostat,DATAFLOW,5648,0,0.0,5648
+Eurostat,reporter,5648,0,0.0,5648
+Eurostat,OBS_VALUE,5648,0,0.0,5648
+Eurostat,indicators,5648,0,0.0,5648
+Eurostat,LAST UPDATE,5648,0,0.0,5648
+Eurostat,TIME_PERIOD,5648,0,0.0,5648

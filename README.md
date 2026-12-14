@@ -8,13 +8,14 @@ Quarterly pesticide-alert risk ranking for non-EU plant-import routes (HS Chapte
 
 * **Python:** 3.11+
 * **Databases:** PostgreSQL 15+ and MongoDB 7+
-* **R (optional, only if refitting HGAM from scratch):** R 4.3+ with `mgcv`
+* **R (required for HGAM modeling):** R 4.3+ with `mgcv` installed and `Rscript` available on the system `PATH`
 
 ### a. Install Python dependencies
 Run from the project root:
 ```bash
 python -m pip install -r requirements.txt
 ```
+*(Core ML and dashboard libraries include `pandas`, `numpy`, `matplotlib`, `scikit-learn`, `xgboost`, `shap`, and `streamlit`.)*
 
 ### b. Create a `.env` file
 Create a `.env` file in the project root with the following variables:
@@ -86,12 +87,54 @@ pg_restore -U postgres -h localhost -d food_safety_ai --no-owner --no-privileges
    * Run `phase5_warehouse_build.sql` → populates all four `integrated.fact_*` tables and `analytics.mart_quarterly_risk` (30,352 rows).
 7. **Export ML handoff files:** Run `Export_ML_Handoff.ipynb` → exports `mart_quarterly_risk.csv`, `dim_country.csv`, and `dim_commodity_hs2.csv` to `data/handoff/`.
 
-### Stage 3 — Modeling & Dashboard
-1. Run the baseline, ablation, XGBoost, HGAM, and SHAP evaluation notebooks to generate 2025 backtest rankings and diagnostics.
-2. Launch the Streamlit dashboard from the project root:
+### Stage 3 — Machine Learning, Risk Ranking & Evaluation
+1. **Verify ML handoff exports:** Ensure the following files exist in `data/handoff/`:
+   * `mart_quarterly_risk.csv`
+   * `dim_country.csv`
+   * `dim_commodity_hs2.csv`
+2. **Execute ML notebooks in strict numerical order (`01` through `10`):**
+   * `01_data_validation_and_integration.ipynb` → validates the quarterly risk mart, integrates country and commodity dimensions, and verifies data quality and temporal consistency.
+   * `02_exploratory_data_analysis.ipynb` → analyses notification prevalence, historical risk patterns, trade indicators, country and commodity distributions, missing values, and temporal trends.
+   * `03_feature_engineering_and_preprocessing.ipynb` → constructs model features, defines experimental configurations (`E1`–`E4`), and prepares chronological training, validation, and backtesting datasets.
+   * `04_historical_risk_baseline.ipynb` → implements historical RASFF risk-ranking baselines and evaluates their predictive performance.
+   * `05_hgam_model.ipynb` → trains and evaluates Hierarchical Generalised Additive Models (HGAMs) using R and `mgcv` across the four experimental feature configurations.
+   * `06_xgboost_model.ipynb` → trains and evaluates XGBoost classifiers across the same experimental feature configurations.
+   * `07_feature_ablation_analysis.ipynb` → compares HGAM and XGBoost performance on the 2024 validation dataset and evaluates the incremental contribution of complementary data sources.
+   * `08_model_evaluation_and_backtesting.ipynb` → evaluates the selected baseline, HGAM, and XGBoost configurations on the independent 2025 backtesting dataset, generates performance metrics, and performs error analysis.
+   * `09_model_explainability.ipynb` → generates SHAP feature importance, individual prediction explanations, and HGAM diagnostics.
+   * `10_risk_prioritisation_and_dashboard.ipynb` → generates quarterly risk rankings, monitoring priority categories, dashboard configuration, and supporting outputs.
+
+#### Modeling Methodology & Evaluation Design
+* **Experimental Feature Configurations:**
+  * **E1:** Historical RASFF notification indicators
+  * **E2:** E1 + Eurostat import indicators
+  * **E3:** E2 + EFSA pesticide residue indicators
+  * **E4:** E3 + FAOSTAT pesticide usage indicators
+* **Temporal Evaluation Strategy:**
+  * **2020:** Historical feature warm-up
+  * **2021–2023:** Model training
+  * **2024:** Validation, feature ablation, and model selection
+  * **2025:** Independent retrospective backtesting *(must not be used for model training, feature selection, or hyperparameter tuning)*
+
+### Stage 4 — Risk Prioritisation & Dashboard Execution
+1. **Generate dashboard artifacts:** Complete `10_risk_prioritisation_and_dashboard.ipynb` to produce quarterly risk rankings, monitoring priorities, frozen model configuration, and dashboard datasets.
+2. **Risk priority classification tiers:**
+   * **Critical:** Highest-ranked 5% of routes
+   * **High:** Next 5% of routes
+   * **Medium:** Next 10% of routes
+   * **Low:** Remaining 80% of routes
+3. **Set up and launch the Streamlit dashboard:**
    ```bash
+   cd eu-food-safety-early-warning
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r dashboard/requirements.txt
    python -m streamlit run dashboard/app.py
    ```
+4. **Access & stop the dashboard:**
+   * Open `http://localhost:8501` in a web browser.
+   * Press `Ctrl+C` in the terminal to stop the server.
 
-> **Note on Optional PostgreSQL Persistence:** Set `FOOD_SAFETY_DB_URL` in your shell before launching. The dashboard reads the frozen model configuration and falls back to CSV when no database connection is configured. It displays retrospective 2025 backtest estimates, not live forecasts.
-
+> **Note on Optional PostgreSQL Persistence:** Set `FOOD_SAFETY_DB_URL` in your shell before executing the database persistence cells in Notebook 10 or launching the dashboard (`export FOOD_SAFETY_DB_URL="postgresql://username:password@localhost:5432/database_name"`). The dashboard reads the frozen model configuration and falls back to CSV files when no database connection is configured.
+>
+> **Note on Dashboard Interpretation:** The dashboard displays retrospective 2025 backtesting estimates, not live forecasts. The generated risk scores support the prioritisation of country–commodity routes under limited monitoring capacity and should not be interpreted as confirmed contamination probabilities.

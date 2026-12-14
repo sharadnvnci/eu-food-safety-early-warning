@@ -1,42 +1,86 @@
-# EU Food Safety Early-Warning Pipeline
 
-## 1. Shared MongoDB Database (`food_safety_ai.raw_rasff`)
-* **Google Drive Download (`raw_rasff.archive`):** <https://drive.google.com/drive/folders/1O3lFLSpzZlNkmJ_LiqK80MuZ-S3xj8XJ?usp=drive_link>
-* **Contents:** `91,024` unique RASFF notifications (`57,278` Excel-only, `29,710` JSON-only, `4,036` Excel+JSON) + `idx_rasff_subject_text` index
-* **Document Schema:** [`docs/raw_rasff_schema.json`](docs/raw_rasff_schema.json)
+Risk Ranking of EU Food-Safety Alerts Using Trade Patterns and Historical Risk Indicators
 
-### Restore MongoDB Locally
-1. Download `raw_rasff.archive` into `data/db_dumps/raw_rasff.archive`.
-2. Run:
-   ```bash
-   mongorestore --archive="data/db_dumps/raw_rasff.archive" --gzip
-   ```
+Quarterly pesticide-alert risk ranking for non-EU plant-import routes (HS Chapters 06-14, 2020-2025) combining RASFF alerts, Eurostat Comext trade flows, EFSA official pesticide monitoring/border controls, and FAOSTAT national pesticide use.
 
----
+1. Prerequisites & Environment Setup
 
-## 2. Shared PostgreSQL Database (`food_safety_ai`)
-* **Google Drive Download (`food_safety_ai_pg.dump`):** <https://drive.google.com/drive/folders/1O3lFLSpzZlNkmJ_LiqK80MuZ-S3xj8XJ?usp=drive_link>
-* **Tables Included:**
-  * `public.dim_country` (`250` canonical ISO-3 / ISO-2 / UN M49 countries)
-  * `public.dim_country_alias` (`452` verified RASFF & EFSA raw country mappings)
-  * `public.raw_efsa_general_exceedances` (`4,083` rows — `2024ARPR` Table 2.2)
-  * `public.raw_efsa_border_controls` (`77` rows — `2024ARPR` Table 2.4)
-  * `public.raw_efsa_import_exceedances` (`2,156` rows — `2024ARPR` Table 2.5)
-* **SQL Schema DDL:** [`sql/01_efsa_dim_country_schema.sql`](sql/01_efsa_dim_country_schema.sql)
+• Python: 3.11+
+• Databases: PostgreSQL 15+ and MongoDB 7+
+• R (optional, only if refitting HGAM from scratch): R 4.3+ with mgcv
 
-### Restore PostgreSQL Locally
-1. Create an empty database named `food_safety_ai` in PostgreSQL (`CREATE DATABASE food_safety_ai;`).
-2. Download `food_safety_ai_pg.dump` into `data/db_dumps/food_safety_ai_pg.dump`.
-3. Run:
-   ```bash
-   pg_restore -U postgres -h localhost -d food_safety_ai --no-owner --no-privileges "data/db_dumps/food_safety_ai_pg.dump"
-   ```
+Install Python dependencies from the project root:
+bash
+python -m pip install -r requirements.txt
 
-# EU Food Safety dashboard
-Place the dashboard folder inside the existing project root alongside data/ and notebooks/.
-Run notebooks 01–10 first. From the project root:
+Create a .env file in the project root:
 
-    python -m pip install -r dashboard/requirements.txt
-    python -m streamlit run dashboard/app.py
+MONGO_URI=mongodb://localhost:27017
+MONGO_DB=food_safety_ai
+MONGO_COLLECTION=raw_rasff
 
-Optional PostgreSQL: set FOOD_SAFETY_DB_URL in the shell (same connection as Notebook 10), and enable database persistence in Notebook 10. The app reads the frozen model/configuration and falls back to CSV. No credentials are embedded. The dashboard shows retrospective 2025 estimates, not live forecasts.
+PG_HOST=localhost
+PG_PORT=5432
+PG_NAME=food_safety_ai
+PG_USER=food_safety_user
+PG_PASSWORD=your_password
+
+DB_HOST=localhost
+DBPORT=5432
+DB_NAME=food_safety_ai
+DB_USER=food_safety_user
+DB_PASSWORD=your_password
+
+ZENODO_TOKEN=your_token
+
+2. Database Architecture & Shared Archive
+
+• Shared Data & Database Archive (Google Drive): https://drive.google.com/drive/folders/1O3lFLSpzZlNkmJ_LiqK80MuZ-S3xj8XJ?usp=drive_link
+• MongoDB (food_safety_ai.raw_rasff): 91,024 unique RASFF notifications (57,278 Excel-only, 29,710 JSON-only, 4,036 Excel+JSON).
+• PostgreSQL (food_safety_ai) - 4 schemas:
+	• raw: ingestion_log, eurostat_trade (249,882), faostat_pesticides (104,650), raw_efsa_general_exceedances (22,810), raw_efsa_import_exceedances (2,156), raw_efsa_border_controls (136), plus initial dim_country / dim_country_alias seeds.
+	• integrated (reference layer): dim_country (250), dim_country_alias (1,143), dim_time (32 quarters, 2019-Q1–2026-Q4), dim_commodity (86 HS-4 + 0600–1400 chapter sentinels), and zenodo_crosswalk (206 EFSA matrix_code mappings).
+	• staging: faostat_pesticides (3,141), eurostat_monthly (86,068), efsa_exceedances (15,048), efsa_border_controls (61), and rasff_alerts (10,572).
+	• integrated (fact layer): fact_faostat_annual, fact_trade_quarterly, fact_efsa_annual, and fact_alerts_quarterly.
+	• analytics: mart_quarterly_risk (30,352 active route-quarters: 6,140 WARMUP, 14,251 TRAIN, 4,953 VAL, 5,008 BACKTEST), model_risk_scores, and backtest_evaluation.
+
+Restore MongoDB Locally (if using raw_rasff.archive)
+
+bash
+mongorestore --archive="data/db_dumps/raw_rasff.archive" --gzip
+
+createdb -U postgres -h localhost food_safety_ai
+pg_restore -U postgres -h localhost -d food_safety_ai --no-owner --no-privileges "data/db_dumps/food_safety_ai.dump"
+
+3. End-to-End Execution Order
+
+
+Stage 1 — Raw Data Ingestion
+
+1. 01_Faostat_Ingestion.ipynb → loads FAOSTAT Pesticides Use (RP) into raw.faostat_pesticides.
+2. 02_Eurostat_Ingestion.ipynb → loads Eurostat Comext (DS-045409) into raw.eurostat_trade.
+3. Raw_Rasff_Xls_Ingestion.ipynb → downloads rasff_pre_2021.xlsx (61,314 Excel docs) into MongoDB and fetches the post-2020 RASFF Window index (rasff_notifications_complete.json, 33,774 records).
+4. Raw_Rasff_JSON_Ingestion_Batch.ipynb → fetches individual RASFF detail JSONs (33,746 valid files) into data/raw/rasff_detailed_notifications/.
+5. Rasff_Json_Ingestion.ipynb → merges detail JSONs into MongoDB (91,024 total documents).
+6. Raw_Efsa_Ingestion.ipynb → downloads the 2021–2024 EFSA pesticide monitoring workbooks from Zenodo into data/raw/efsa/.
+7. Efsa_Ingestion.ipynb → loads the four EFSA workbooks into raw.raw_efsa_*.
+8. Data_Profiling_Euro_Fao_tbl.ipynb & Audit.ipynb → verify raw row counts, date ranges, and schema coverage.
+
+Stage 2 — Warehouse Build (SQL + Python)
+
+1. Run the schema creation .sql script (raw, staging, integrated, analytics).
+2. Run the raw, integrated, staging, and analytics DDL .sql scripts.
+3. Run Helper.ipynb → generates data/mappings/efsa_evaluation_lookup.csv and data/mappings/rasff_hazard_category_lookup.csv.
+4. Run Raw_to_Integrated_Ingestion.ipynb → populates integrated.dim_* and integrated.zenodo_crosswalk.
+5. Run Integrated_to_Staging_Ingestion.ipynb → standardizes and loads all five staging.* tables.
+6. Run the validation & TWN M49 patch .sql script, then run the Phase 5 build .sql script to populate integrated.fact_* and analytics.mart_quarterly_risk (30,352 rows).
+7. Run Export_ML_Handoff.ipynb → exports mart_quarterly_risk.csv, dim_country.csv, and dim_commodity_hs2.csv to data/handoff/.
+
+Stage 3 — Modeling & Dashboard
+
+1. Run the baseline, ablation, XGBoost, HGAM, and SHAP evaluation notebooks to generate 2025 backtest rankings and diagnostics.
+2. Launch the Streamlit dashboard from the project root:
+bash
+python -m streamlit run dashboard/app.py
+
+Optional PostgreSQL persistence: set FOOD_SAFETY_DB_URL in your shell before launching. The dashboard reads the frozen model configuration and falls back to CSV when no database connection is configured. It displays retrospective 2025 backtest estimates, not live forecasts.

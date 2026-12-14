@@ -39,7 +39,7 @@ ZENODO_TOKEN=your_token
 
 ## 2. Database Architecture & Shared Archive
 
-* **Shared Data & Database Archive:** [Google Drive Link](https://drive.google.com/drive/folders/1O3lFLSpzZlNkmJ_LiqK80MuZ-S3xj8XJ?usp=drive_link)
+* **Shared Data & Database Archive:** [Google Drive Link](https://drive.google.com/drive/folders/1TJUJCDhp-zJ9qWYvla8fri_crBX3jiDL?usp=drive_link)
 * **MongoDB (`food_safety_ai.raw_rasff`):** 91,024 unique RASFF notifications (57,278 Excel-only, 29,710 JSON-only, 4,036 Excel+JSON).
 * **PostgreSQL (`food_safety_ai`) — 4 schemas:**
   * **`raw`:** `ingestion_log`, `eurostat_trade` (249,882), `faostat_pesticides` (104,650), `raw_efsa_general_exceedances` (22,810), `raw_efsa_import_exceedances` (2,156), `raw_efsa_border_controls` (136), plus initial `dim_country` / `dim_country_alias` seeds.

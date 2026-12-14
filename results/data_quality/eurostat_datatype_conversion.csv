@@ -1,0 +1,13 @@
+Dataset,Attribute,Before Conversion,After Conversion,Status
+Eurostat,raw_id,int64,int64,UNCHANGED
+Eurostat,batch_id,int64,int64,UNCHANGED
+Eurostat,flow,str,string,CONVERTED
+Eurostat,freq,str,string,CONVERTED
+Eurostat,partner,str,string,CONVERTED
+Eurostat,product,str,string,CONVERTED
+Eurostat,DATAFLOW,str,string,CONVERTED
+Eurostat,reporter,str,string,CONVERTED
+Eurostat,OBS_VALUE,str,Float64,CONVERTED
+Eurostat,indicators,str,string,CONVERTED
+Eurostat,LAST UPDATE,str,datetime64[us],CONVERTED
+Eurostat,TIME_PERIOD,str,datetime64[us],CONVERTED

@@ -1,0 +1,3 @@
+Dataset,Records Before,Exact Duplicates Removed,Records After,Remaining Exact Duplicates,Record Reconciliation,Exact Duplicate Validation
+FAOSTAT,104650,0,104650,0,PASS,PASS
+Eurostat,5648,0,5648,0,PASS,PASS

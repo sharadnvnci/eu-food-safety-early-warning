@@ -1,0 +1,51 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594.99 686.6" width="594.99" height="686.6" id="m0f04ea__root" data-diagram-type="flowchart">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .t-label{font-size:13px;font-weight:500}</style>
+  <style data-mercat-style="theme-light">#m0f04ea__root{--m-text:#1f1f1f;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775}</style>
+  <style data-mercat-style="theme-dark">#m0f04ea__root.dark{--m-text:#e3e3e3;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f}</style>
+  <g class="mercat mercat-flowchart" transform="translate(-35, -35)">
+    <defs>
+      <marker id="m0f04ea__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node m-edge" id="m0f04ea__edge__S1__S2__0" data-role="connector">
+      <path d="M 332.49 120.7 L 332.49 179.35" class="m-path" marker-end="url(#m0f04ea__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m0f04ea__edge__S2__S3__0" data-role="connector">
+      <path d="M 332.49 234.5 L 332.49 293.15" class="m-path" marker-end="url(#m0f04ea__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m0f04ea__edge__S3__S4__0" data-role="connector">
+      <path d="M 332.49 348.3 L 332.49 406.95" class="m-path" marker-end="url(#m0f04ea__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m0f04ea__edge__S4__S5__0" data-role="connector">
+      <path d="M 332.49 462.1 L 332.49 520.75" class="m-path" marker-end="url(#m0f04ea__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="m0f04ea__edge__S5__S6__0" data-role="connector">
+      <path d="M 332.49 575.9 L 332.49 634.55" class="m-path" marker-end="url(#m0f04ea__mk-arrow)"/>
+    </g>
+    <g class="m-node m-node--rect" id="m0f04ea__node__S1" data-role="vertex">
+      <rect x="115.11" y="50" width="434.77" height="70.7" class="m-shape"/>
+      <text x="332.49" y="85.35" class="m-label t-label" text-anchor="middle"><tspan x="332.49" dy="-16.9px">1. Raw acquisition &amp; load</tspan><tspan x="332.49" dy="16.9px">01_FAOSTAT_Ingestion | 02_Eurostat_Ingestion</tspan><tspan x="332.49" dy="16.9px">RASFF Excel + Fetch + Mongo merge | EFSA Zenodo fetch &amp; load</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="m0f04ea__node__S2" data-role="vertex">
+      <rect x="59.69" y="180.7" width="545.62" height="53.8" class="m-shape"/>
+      <text x="332.49" y="207.6" class="m-label t-label" text-anchor="middle"><tspan x="332.49" dy="-8.45px">2. Integrated references</tspan><tspan x="332.49" dy="16.9px">integrated.dim_country (TWN=158), _alias, _time, _commodity, _zenodo_crosswalk</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="m0f04ea__node__S3" data-role="vertex">
+      <rect x="103.06" y="294.5" width="458.87" height="53.8" class="m-shape"/>
+      <text x="332.49" y="321.4" class="m-label t-label" text-anchor="middle"><tspan x="332.49" dy="-8.45px">3. Staging standardization</tspan><tspan x="332.49" dy="16.9px">staging.faostat_pesticides, _eurostat_monthly, _efsa_*, _rasff_alerts</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="m0f04ea__node__S4" data-role="vertex">
+      <rect x="119.75" y="408.3" width="425.5" height="53.8" class="m-shape"/>
+      <text x="332.49" y="435.2" class="m-label t-label" text-anchor="middle"><tspan x="332.49" dy="-8.45px">4. Facts &amp; mart build (SQL)</tspan><tspan x="332.49" dy="16.9px">integrated.fact_* -&gt; analytics.mart_quarterly_risk (30,352 rows)</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="m0f04ea__node__S5" data-role="vertex">
+      <rect x="50" y="522.1" width="564.99" height="53.8" class="m-shape"/>
+      <text x="332.49" y="549" class="m-label t-label" text-anchor="middle"><tspan x="332.49" dy="-8.45px">5. Handoff export (export_ml_handoff)</tspan><tspan x="332.49" dy="16.9px">mart_quarterly_risk.csv (30,352) | dim_country.csv (250) | dim_commodity_hs2.csv (9)</tspan></text>
+    </g>
+    <g class="m-node m-node--rect" id="m0f04ea__node__S6" data-role="vertex">
+      <rect x="108.99" y="635.9" width="447.01" height="70.7" class="m-shape"/>
+      <text x="332.49" y="671.25" class="m-label t-label" text-anchor="middle"><tspan x="332.49" dy="-16.9px">6. Downstream modeling (separate)</tspan><tspan x="332.49" dy="16.9px">WARMUP excluded -&gt; TRAIN 14,251 | VAL 4,953 | BACKTEST 5,008</tspan><tspan x="332.49" dy="16.9px">analytics.model_risk_scores -&gt; analytics.backtest_evaluation</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+Dataset,Attribute,Current Type,Expected Type,Status
+FAOSTAT,raw_id,int64,int64,PASS
+FAOSTAT,batch_id,int64,int64,PASS
+FAOSTAT,Area Code,string,string,PASS
+FAOSTAT,Area Code (M49),string,string,PASS
+FAOSTAT,Area,string,string,PASS
+FAOSTAT,Element Code,string,string,PASS
+FAOSTAT,Element,string,string,PASS
+FAOSTAT,Item Code,string,string,PASS
+FAOSTAT,Item,string,string,PASS
+FAOSTAT,Year Code,Int64,Int64,PASS
+FAOSTAT,Year,Int64,Int64,PASS
+FAOSTAT,Unit,string,string,PASS
+FAOSTAT,Value,Float64,Float64,PASS
+FAOSTAT,Flag,string,string,PASS
+FAOSTAT,Note,string,string,PASS
+Eurostat,raw_id,int64,int64,PASS
+Eurostat,batch_id,int64,int64,PASS
+Eurostat,DATAFLOW,string,string,PASS
+Eurostat,LAST UPDATE,datetime64[us],datetime64,PASS
+Eurostat,freq,string,string,PASS
+Eurostat,reporter,string,string,PASS
+Eurostat,partner,string,string,PASS
+Eurostat,product,string,string,PASS
+Eurostat,flow,string,string,PASS
+Eurostat,indicators,string,string,PASS
+Eurostat,TIME_PERIOD,datetime64[us],datetime64,PASS
+Eurostat,OBS_VALUE,Float64,Float64,PASS

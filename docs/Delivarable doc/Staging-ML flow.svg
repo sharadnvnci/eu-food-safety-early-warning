@@ -1,0 +1,137 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1559.04 442.5" width="1559.04" height="442.5" id="mc36e03__root" data-diagram-type="flowchart">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-frame{fill:none;stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-header{fill:var(--m-group-hdr)}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-group{font-size:12px;font-weight:600}.mercat .t-edge{font-size:11px;font-weight:400}</style>
+  <style data-mercat-style="theme-light">#mc36e03__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7}</style>
+  <style data-mercat-style="theme-dark">#mc36e03__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3;--m-pill-bg:#232323;--m-pill-border:#424242}</style>
+  <style data-mercat-style="type">#mc36e03__root .m-node .flowchart-divider,#mc36e03__root .m-group .flowchart-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#mc36e03__root .m-group&gt;.m-shape{stroke:none}#mc36e03__root .m-group&gt;.m-header{fill:var(--m-group-hdr);stroke:none}#mc36e03__root .m-label.flowchart-subgraph-title{fill:var(--m-text-sec);font-size:12px;font-weight:600}</style>
+  <g class="mercat mercat-flowchart" transform="translate(-35, -7)">
+    <defs>
+      <marker id="mc36e03__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g class="m-node m-group" id="mc36e03__group__STG" data-role="container">
+      <rect x="50" y="22" width="253.17" height="412.5" rx="6" ry="6" class="m-shape"/>
+      <path d="M 50 28 Q 50 22, 56 22 L 297.17 22 Q 303.17 22, 303.17 28 L 303.17 50 L 50 50 Z" class="m-header"/>
+      <line x1="50" y1="50" x2="303.17" y2="50" class="flowchart-divider"/>
+      <rect x="50" y="22" width="253.17" height="412.5" rx="6" ry="6" class="m-frame"/>
+      <text x="62" y="36" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Staging layer</text>
+    </g>
+    <g class="m-node m-group" id="mc36e03__group__INT" data-role="container">
+      <rect x="589.16" y="22" width="268.52" height="335.6" rx="6" ry="6" class="m-shape"/>
+      <path d="M 589.16 28 Q 589.16 22, 595.16 22 L 851.68 22 Q 857.68 22, 857.68 28 L 857.68 50 L 589.16 50 Z" class="m-header"/>
+      <line x1="589.16" y1="50" x2="857.68" y2="50" class="flowchart-divider"/>
+      <rect x="589.16" y="22" width="268.52" height="335.6" rx="6" ry="6" class="m-frame"/>
+      <text x="601.16" y="36" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Integrated facts</text>
+    </g>
+    <g class="m-node m-group" id="mc36e03__group__ANA" data-role="container">
+      <rect x="1206.09" y="86.66" width="372.95" height="138.7" rx="6" ry="6" class="m-shape"/>
+      <path d="M 1206.09 92.66 Q 1206.09 86.66, 1212.09 86.66 L 1573.04 86.66 Q 1579.04 86.66, 1579.04 92.66 L 1579.04 114.66 L 1206.09 114.66 Z" class="m-header"/>
+      <line x1="1206.09" y1="114.66" x2="1579.04" y2="114.66" class="flowchart-divider"/>
+      <rect x="1206.09" y="86.66" width="372.95" height="138.7" rx="6" ry="6" class="m-frame"/>
+      <text x="1218.09" y="100.66" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Analytics layer</text>
+    </g>
+    <g class="m-node m-edge" id="mc36e03__edge__SRA__FA__0" data-role="connector">
+      <path d="M 252.19 88.45 L 607.81 88.45" class="m-path" marker-end="url(#mc36e03__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mc36e03__edge__SEU__FT__0" data-role="connector">
+      <path d="M 271.11 165.35 L 608.83 165.35" class="m-path" marker-end="url(#mc36e03__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mc36e03__edge__SEE__FE__0" data-role="connector">
+      <path d="M 273.5 314.84 L 619.93 314.84" class="m-path" marker-end="url(#mc36e03__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mc36e03__edge__SEB__FE__0" data-role="connector">
+      <path d="M 283.17 396.05 L 313.17 396.05 Q 319.17 396.05, 319.17 390.05 L 319.17 329.45 Q 319.17 323.45, 325.17 323.45 L 619.93 323.45" class="m-path" marker-end="url(#mc36e03__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mc36e03__edge__SFA__FF__0" data-role="connector">
+      <path d="M 273.81 242.25 L 611.02 242.25" class="m-path" marker-end="url(#mc36e03__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mc36e03__edge__FT__MART__0" data-role="connector">
+      <path d="M 836.66 165.06 L 1224.74 165.06" class="m-path" marker-end="url(#mc36e03__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mc36e03__edge__FA__MART__0" data-role="connector">
+      <path d="M 837.68 88.45 L 1033.89 88.45 Q 1039.89 88.45, 1039.89 94.45 L 1039.89 149.17 Q 1039.89 155.17, 1045.89 155.17 L 1224.74 155.17" class="m-path" marker-end="url(#mc36e03__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mc36e03__edge__FE__MART__0" data-role="connector">
+      <path d="M 825.57 319.15 L 1033.89 319.15 Q 1039.89 319.15, 1039.89 313.15 L 1039.89 190.86 Q 1039.89 184.86, 1045.89 184.86 L 1224.74 184.86" class="m-path" marker-end="url(#mc36e03__mk-arrow)"/>
+    </g>
+    <g class="m-node m-edge" id="mc36e03__edge__FF__MART__0" data-role="connector">
+      <path d="M 834.48 242.25 L 1017.89 242.25 Q 1023.89 242.25, 1023.89 236.25 L 1023.89 180.96 Q 1023.89 174.96, 1029.89 174.96 L 1224.74 174.96" class="m-path" marker-end="url(#mc36e03__mk-arrow)"/>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__SRA" data-role="vertex">
+      <rect x="100.98" y="70" width="151.21" height="36.9" class="m-shape"/>
+      <text x="176.58" y="88.45" class="m-label t-label" text-anchor="middle">staging.rasff_alerts</text>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__SEU" data-role="vertex">
+      <rect x="82.06" y="146.9" width="189.04" height="36.9" class="m-shape"/>
+      <text x="176.58" y="165.35" class="m-label t-label" text-anchor="middle">staging.eurostat_monthly</text>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__SFA" data-role="vertex">
+      <rect x="79.36" y="223.8" width="194.45" height="36.9" class="m-shape"/>
+      <text x="176.58" y="242.25" class="m-label t-label" text-anchor="middle">staging.faostat_pesticides</text>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__SEE" data-role="vertex">
+      <rect x="79.67" y="300.7" width="193.84" height="36.9" class="m-shape"/>
+      <text x="176.58" y="319.15" class="m-label t-label" text-anchor="middle">staging.efsa_exceedances</text>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__SEB" data-role="vertex">
+      <rect x="70" y="377.6" width="213.17" height="36.9" class="m-shape"/>
+      <text x="176.58" y="396.05" class="m-label t-label" text-anchor="middle">staging.efsa_border_controls</text>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__FA" data-role="vertex">
+      <rect x="609.16" y="70" width="228.52" height="36.9" class="m-shape"/>
+      <text x="723.42" y="88.45" class="m-label t-label" text-anchor="middle">integrated.fact_alerts_quarterly</text>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__FT" data-role="vertex">
+      <rect x="610.18" y="146.9" width="226.48" height="36.9" class="m-shape"/>
+      <text x="723.42" y="165.35" class="m-label t-label" text-anchor="middle">integrated.fact_trade_quarterly</text>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__FF" data-role="vertex">
+      <rect x="612.37" y="223.8" width="222.11" height="36.9" class="m-shape"/>
+      <text x="723.42" y="242.25" class="m-label t-label" text-anchor="middle">integrated.fact_faostat_annual</text>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__FE" data-role="vertex">
+      <rect x="621.28" y="300.7" width="204.29" height="36.9" class="m-shape"/>
+      <text x="723.42" y="319.15" class="m-label t-label" text-anchor="middle">integrated.fact_efsa_annual</text>
+    </g>
+    <g class="m-node m-node--rect" id="mc36e03__node__MART" data-role="vertex">
+      <rect x="1226.09" y="134.66" width="332.95" height="70.7" class="m-shape"/>
+      <text x="1392.56" y="170.01" class="m-label t-label" text-anchor="middle"><tspan x="1392.56" dy="-16.9px">analytics.mart_quarterly_risk</tspan><tspan x="1392.56" dy="16.9px">PK: (origin_country_iso, hs2_code, year_quarter)</tspan><tspan x="1392.56" dy="16.9px">30,352 rows</tspan></text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="360.65" y="77.3" width="140.05" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="430.68" y="88.45" class="m-label t-edge" text-anchor="middle">pest, all, border rejection</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="358.33" y="154.2" width="164.64" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="440.64" y="165.35" class="m-label t-edge" text-anchor="middle">roll HS-4 -&gt; HS-2, 2020-2025</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="370.72" y="298.15" width="153.35" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="447.39" y="309.3" class="m-label t-edge" text-anchor="middle">near_miss &amp; non_compliant</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="370.66" y="324.3" width="199.13" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="470.22" y="335.45" class="m-label t-edge" text-anchor="middle">MAX(frequency1_pct), blank -&gt; 0.00</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="315.09" y="231.1" width="255.99" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="443.09" y="242.25" class="m-label t-edge" text-anchor="middle">pivot 5157/5159, LOCF 2018-2026, 3-yr growth</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="908.53" y="149.91" width="245.7" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="1031.38" y="161.06" class="m-label t-edge" text-anchor="middle">spine (WARMUP or lag4 &gt; 0), t-1/t-2/t-5/lag4</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="963.37" y="110.66" width="153.04" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="1039.89" y="121.81" class="m-label t-edge" text-anchor="middle">target t &amp; lags (t-1, t-4..t-1)</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="884.95" y="246.25" width="309.88" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="1039.89" y="257.4" class="m-label t-edge" text-anchor="middle">LATERAL &lt;= year - 1; efsa_is_missing on both rates NULL</text>
+    </g>
+    <g class="m-edge-label">
+      <rect x="864.68" y="197.46" width="318.4" height="22.3" rx="11.15" ry="11.15" class="m-pill-bg"/>
+      <text x="1023.89" y="208.61" class="m-label t-edge" text-anchor="middle">LATERAL &lt;= year - 1; faostat_is_missing on both vals NULL</text>
+    </g>
+  </g>
+</svg>

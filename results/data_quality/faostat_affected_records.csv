@@ -1,0 +1,18 @@
+raw_id,batch_id,Area,Flag,Item,Note,Unit,Year,Value,Element,Area Code,Item Code,Year Code,Element Code,Area Code (M49)
+61835,2,Nicaragua,L,Pesticides (total),,t,2023,,Agricultural Use,157,1357,2023,5157,'558
+61836,2,Nicaragua,L,Pesticides (total),,t,2024,,Agricultural Use,157,1357,2024,5157,'558
+61870,2,Nicaragua,L,Pesticides (total),,kg/ha,2023,,Use per area of cropland,157,1357,2023,5159,'558
+61871,2,Nicaragua,L,Pesticides (total),,kg/ha,2024,,Use per area of cropland,157,1357,2024,5159,'558
+61905,2,Nicaragua,L,Pesticides (total),,kg/cap,2023,,Use per capita,157,1357,2023,5172,'558
+61906,2,Nicaragua,L,Pesticides (total),,kg/cap,2024,,Use per capita,157,1357,2024,5172,'558
+61940,2,Nicaragua,L,Pesticides (total),,g/Int$,2023,,Use per value of agricultural production,157,1357,2023,5173,'558
+61974,2,Nicaragua,L,Insecticides,,t,2023,,Agricultural Use,157,1309,2023,5157,'558
+61975,2,Nicaragua,L,Insecticides,,t,2024,,Agricultural Use,157,1309,2024,5157,'558
+62123,2,Nicaragua,L,Herbicides,,t,2023,,Agricultural Use,157,1320,2023,5157,'558
+62124,2,Nicaragua,L,Herbicides,,t,2024,,Agricultural Use,157,1320,2024,5157,'558
+62317,2,Nicaragua,L,Fungicides and Bactericides,,t,2023,,Agricultural Use,157,1331,2023,5157,'558
+62318,2,Nicaragua,L,Fungicides and Bactericides,,t,2024,,Agricultural Use,157,1331,2024,5157,'558
+62461,2,Nicaragua,L,Plant Growth Regulators,,t,2023,,Agricultural Use,157,1341,2023,5157,'558
+62462,2,Nicaragua,L,Plant Growth Regulators,,t,2024,,Agricultural Use,157,1341,2024,5157,'558
+62496,2,Nicaragua,L,Rodenticides,,t,2023,,Agricultural Use,157,1345,2023,5157,'558
+62497,2,Nicaragua,L,Rodenticides,,t,2024,,Agricultural Use,157,1345,2024,5157,'558

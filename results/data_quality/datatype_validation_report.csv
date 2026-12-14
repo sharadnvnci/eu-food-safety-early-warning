@@ -1,0 +1,31 @@
+Dataset,Attribute,Current Type,Expected Type,Status
+FAOSTAT,raw_id,int64,int64,PASS
+FAOSTAT,batch_id,int64,int64,PASS
+FAOSTAT,Domain Code,Not available,string,COLUMN MISSING
+FAOSTAT,Domain,Not available,string,COLUMN MISSING
+FAOSTAT,Area Code,str,string,CONVERSION REQUIRED
+FAOSTAT,Area Code (M49),str,string,CONVERSION REQUIRED
+FAOSTAT,Area,str,string,CONVERSION REQUIRED
+FAOSTAT,Element Code,str,string,CONVERSION REQUIRED
+FAOSTAT,Element,str,string,CONVERSION REQUIRED
+FAOSTAT,Item Code,str,string,CONVERSION REQUIRED
+FAOSTAT,Item,str,string,CONVERSION REQUIRED
+FAOSTAT,Year Code,str,Int64,CONVERSION REQUIRED
+FAOSTAT,Year,str,Int64,CONVERSION REQUIRED
+FAOSTAT,Unit,str,string,CONVERSION REQUIRED
+FAOSTAT,Value,str,Float64,CONVERSION REQUIRED
+FAOSTAT,Flag,str,string,CONVERSION REQUIRED
+FAOSTAT,Flag Description,Not available,string,COLUMN MISSING
+FAOSTAT,Note,str,string,CONVERSION REQUIRED
+Eurostat,raw_id,int64,int64,PASS
+Eurostat,batch_id,int64,int64,PASS
+Eurostat,DATAFLOW,str,string,CONVERSION REQUIRED
+Eurostat,LAST UPDATE,str,datetime64[ns],CONVERSION REQUIRED
+Eurostat,freq,str,string,CONVERSION REQUIRED
+Eurostat,reporter,str,string,CONVERSION REQUIRED
+Eurostat,partner,str,string,CONVERSION REQUIRED
+Eurostat,product,str,string,CONVERSION REQUIRED
+Eurostat,flow,str,string,CONVERSION REQUIRED
+Eurostat,indicators,str,string,CONVERSION REQUIRED
+Eurostat,TIME_PERIOD,str,datetime64[ns],CONVERSION REQUIRED
+Eurostat,OBS_VALUE,str,Float64,CONVERSION REQUIRED

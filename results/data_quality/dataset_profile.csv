@@ -1,0 +1,3 @@
+Dataset,Total Records,Source Columns,Duplicate Records,Missing Values,Columns With Missing Values,Fully Empty Columns,Constant Columns
+FAOSTAT,104650,13,0,86232,2,0,0
+Eurostat,5648,10,0,0,0,0,5

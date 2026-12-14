@@ -21,3 +21,5 @@ notebooks/search-ignore.ipynb
 # Local env text & Word lock files
 env.txt
 ~$*
+
+.env

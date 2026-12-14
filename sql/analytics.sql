@@ -1,18 +1,32 @@
+-- =============================================================================
+-- Analytics Layer Schema Definition, Warehouse Row Audit & Active-Route Filter
+-- Purpose:
+--   1. Create the analytics schema tables (mart_quarterly_risk, model_risk_scores,
+--      and backtest_evaluation) for downstream ML modelling and scoring.
+--   2. Run a cross-layer row-count reconciliation across all 5 warehouse layers.
+--   3. Remove inactive ("dead") trade routes with zero trailing 4-quarter import
+--      volume (6,488 rows) and verify positive target rates across split roles.
+-- =============================================================================
+
+-- Drop dependent analytics tables first to allow a clean schema rebuild
 DROP TABLE IF EXISTS analytics.backtest_evaluation CASCADE;
 DROP TABLE IF EXISTS analytics.model_risk_scores CASCADE;
 DROP TABLE IF EXISTS analytics.mart_quarterly_risk CASCADE;
 
 -- 1. analytics.mart_quarterly_risk
+-- Modelling feature mart at the (origin_country_iso, hs2_code, year_quarter) grain.
+-- Combines binary/count alert targets with strictly lagged RASFF, Eurostat, EFSA,
+-- and FAOSTAT predictors (using missingness flags where annual coverage is absent).
 CREATE TABLE analytics.mart_quarterly_risk (
     origin_country_iso               TEXT NOT NULL REFERENCES integrated.dim_country(origin_country_iso),
     hs2_code                         VARCHAR(2) NOT NULL,
     year_quarter                     VARCHAR(7) NOT NULL REFERENCES integrated.dim_time(year_quarter),
     year                             INT NOT NULL,
     quarter                          INT NOT NULL,
-    split_role                       VARCHAR(10) NOT NULL,
-    target_pest_alert_flag           INT NOT NULL,
-    target_pest_alert_count          INT NOT NULL,
-    target_all_alert_flag            INT NOT NULL,
+    split_role                       VARCHAR(10) NOT NULL, -- WARMUP (2020), TRAIN (2021-2023), VALIDATION (2024), TEST (2025)
+    target_pest_alert_flag           INT NOT NULL, -- Primary binary target: >= 1 pesticide alert in quarter t
+    target_pest_alert_count          INT NOT NULL, -- Total pesticide alerts in quarter t
+    target_all_alert_flag            INT NOT NULL, -- Secondary target: >= 1 alert of any hazard class in quarter t
     rasff_pest_alerts_lag1           INT NOT NULL DEFAULT 0,
     rasff_pest_alerts_lag4_sum       INT NOT NULL DEFAULT 0,
     rasff_all_alerts_lag4_sum        INT NOT NULL DEFAULT 0,
@@ -24,15 +38,17 @@ CREATE TABLE analytics.mart_quarterly_risk (
     efsa_near_miss_rate_lag          NUMERIC(8, 4),
     efsa_non_compliant_rate_lag      NUMERIC(8, 4),
     efsa_border_freq_pct_lag         NUMERIC(5, 2) NOT NULL DEFAULT 0.00,
-    efsa_is_missing                  INT NOT NULL DEFAULT 1,
+    efsa_is_missing                  INT NOT NULL DEFAULT 1, -- 1 when no prior-year EFSA samples exist for route
     faostat_pest_kg_per_ha_lag       NUMERIC(18, 4),
     faostat_pest_tonnes_lag          NUMERIC(18, 4),
     faostat_pest_3yr_growth_pct      NUMERIC(12, 4),
-    faostat_is_missing               INT NOT NULL DEFAULT 1,
+    faostat_is_missing               INT NOT NULL DEFAULT 1, -- 1 when no prior-year FAOSTAT records exist for country
     PRIMARY KEY (origin_country_iso, hs2_code, year_quarter)
 );
 
 -- 2. analytics.model_risk_scores
+-- Stores out-of-sample predicted probabilities, quarterly rankings, risk tiers
+-- (High / Medium / Low), and top SHAP feature attributions per model version.
 CREATE TABLE analytics.model_risk_scores (
     model_version       VARCHAR(40) NOT NULL,
     origin_country_iso  TEXT NOT NULL,
@@ -48,6 +64,8 @@ CREATE TABLE analytics.model_risk_scores (
 );
 
 -- 3. analytics.backtest_evaluation
+-- Stores rolling-origin validation and test evaluation metrics at top-K% inspection
+-- capacity thresholds (recall@K, alert volume capture@K, lift, and High-tier alert rate).
 CREATE TABLE analytics.backtest_evaluation (
     model_version               VARCHAR(40) NOT NULL,
     backtest_quarter            VARCHAR(10) NOT NULL,
@@ -59,11 +77,16 @@ CREATE TABLE analytics.backtest_evaluation (
     PRIMARY KEY (model_version, backtest_quarter, top_k_pct)
 );
 
--- Ownership
+-- Assign table ownership to the application pipeline role
 ALTER TABLE analytics.mart_quarterly_risk OWNER TO food_safety_user;
 ALTER TABLE analytics.model_risk_scores OWNER TO food_safety_user;
 ALTER TABLE analytics.backtest_evaluation OWNER TO food_safety_user;
 
+-- =============================================================================
+-- Cross-Layer Warehouse Reconciliation Audit
+-- Verifies expected record counts across Raw, Integrated Dimensions, Staging,
+-- Integrated Facts, and Analytics layers in a single unified summary view.
+-- =============================================================================
 SELECT '1_raw' AS layer, 'raw.ingestion_log' AS table_name, COUNT(*) AS row_count FROM raw.ingestion_log
 UNION ALL SELECT '1_raw', 'raw.dim_country', COUNT(*) FROM raw.dim_country
 UNION ALL SELECT '1_raw', 'raw.dim_country_alias', COUNT(*) FROM raw.dim_country_alias
@@ -95,7 +118,12 @@ UNION ALL SELECT '5_analytics', 'analytics.model_risk_scores', COUNT(*) FROM ana
 UNION ALL SELECT '5_analytics', 'analytics.backtest_evaluation', COUNT(*) FROM analytics.backtest_evaluation
 ORDER BY layer, table_name;
 
---"Dead" trade routes padding the table (6,488 rows) fix
+-- =============================================================================
+-- Active-Route Filtering ("Dead" Trade Routes Removal)
+-- Excludes 6,488 non-warmup route-quarters where cumulative EU import volume
+-- over the preceding 4 quarters (t-4 to t-1) is zero, preventing inactive
+-- country-commodity pairs from artificially inflating negative class counts.
+-- =============================================================================
 WITH trailing_trade AS (
     SELECT
         origin_country_iso,
@@ -119,6 +147,7 @@ WHERE m.origin_country_iso = tt.origin_country_iso
   AND m.split_role <> 'WARMUP'
   AND tt.trade_qty_lag4_sum <= 0;
 
+-- Verify final active route counts, positive alert counts, and prevalence rates by split role
 SELECT
     split_role,
     COUNT(*) AS total_rows,

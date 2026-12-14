@@ -1,3 +1,13 @@
+-- =============================================================================
+-- Analytics Feature Mart Invariant Checks & Taiwan (TWN) M49 Remediation
+-- Purpose:
+--   1. Run 9 logical invariant checks on analytics.mart_quarterly_risk
+--      (verifying missingness flags, target consistency, and lag monotonicity).
+--   2. Diagnose unmapped FAOSTAT countries and patch Taiwan's missing UN M49
+--      code ('158') in integrated.dim_country and staging.faostat_pesticides.
+-- =============================================================================
+
+-- 1. Check 9 logical invariants across analytics.mart_quarterly_risk (expect 0 bad_rows for all)
 SELECT '1_efsa_flag_vs_rates' AS rule_name, COUNT(*) AS bad_rows
 FROM analytics.mart_quarterly_risk
 WHERE efsa_is_missing <> CASE
@@ -40,7 +50,7 @@ SELECT '9_ratio_pos_when_alerts_zero', COUNT(*)
 FROM analytics.mart_quarterly_risk
 WHERE rasff_pest_alerts_lag4_sum = 0 AND alerts_per_1000t_lag4 <> 0;
 
---missing-country raw_fao_rows output
+-- 2. Audit countries flagged with faostat_is_missing = 1 against raw.faostat_pesticides
 WITH missing_iso AS (
     SELECT DISTINCT m.origin_country_iso, dc.country_name_en, dc.m49_code
     FROM analytics.mart_quarterly_risk m
@@ -59,7 +69,7 @@ LEFT JOIN raw.faostat_pesticides r
 GROUP BY mi.origin_country_iso, mi.country_name_en, mi.m49_code
 ORDER BY raw_fao_rows DESC, mi.origin_country_iso;
 
---DMA, TWN, and PRK actually have for Item Code = '1357'
+-- 3. Inspect raw FAOSTAT coverage for Taiwan (TWN), Dominica (DMA), and North Korea (PRK)
 SELECT
     TRIM(source_record ->> 'Area') AS area_name,
     TRIM(source_record ->> 'Area Code (M49)') AS raw_m49,
@@ -80,12 +90,12 @@ WHERE TRIM(source_record ->> 'Item Code') = '1357'
 GROUP BY 1, 2, 3, 4
 ORDER BY 1, 4;
 
--- 1. Fix Taiwan M49 in integrated.dim_country
+-- 4. Patch missing UN M49 code ('158') for Taiwan in integrated.dim_country
 UPDATE integrated.dim_country
 SET m49_code = '158'
 WHERE origin_country_iso = 'TWN';
 
--- 2. Insert Taiwan into staging.faostat_pesticides
+-- 5. Backfill Taiwan's 2016-2024 total pesticide records into staging.faostat_pesticides
 UPDATE integrated.dim_country
 SET m49_code = '158'
 WHERE origin_country_iso = 'TWN';
@@ -107,7 +117,10 @@ WHERE LPAD(REGEXP_REPLACE(TRIM(source_record ->> 'Area Code (M49)'), '[^0-9]', '
 ORDER BY (source_record ->> 'Year')::INT, TRIM(source_record ->> 'Item Code'), TRIM(source_record ->> 'Element Code'), raw_id DESC
 ON CONFLICT (country_iso, year, item_code, element_code) DO NOTHING;
 
---Taiwan's pesticide numbers show up, did the border-check numbers stay clean, and did that Madagascar missing-flag mismatch drop to zero?
+-- =============================================================================
+-- 6. Post-Patch Mart Verification & EFSA Border-Control Raw Audits
+-- =============================================================================
+-- Verify zero dead routes, valid border check percentages, populated TWN rows, and border rejections
 SELECT 'dead_routes_outside_warmup' AS check_name, COUNT(*) AS val
 FROM analytics.mart_quarterly_risk m
 WHERE m.split_role <> 'WARMUP'
@@ -140,7 +153,7 @@ SELECT 'border_rejections_kept', COUNT(*)
 FROM analytics.mart_quarterly_risk
 WHERE rasff_border_rejections_lag4_sum > 0;
 
--- Count how many raw border-control rows loaded for each year.
+-- Count raw Reg. (EU) 2019/1793 border-control rows loaded per report year (2021-2024)
 SELECT
     report_year,
     COUNT(*) AS raw_rows
@@ -148,7 +161,7 @@ FROM raw.raw_efsa_border_controls
 GROUP BY report_year
 ORDER BY report_year;
 
--- Show the exact 2024 border-check text for Brazil, Turkey, and India.
+-- Inspect 2024 border-control frequency strings for Brazil, Turkey, and India
 SELECT
     report_year,
     "Country of origin" AS country,
@@ -163,7 +176,7 @@ WHERE report_year = 2024
   )
 ORDER BY 2, 3;
 
--- Show all 2022 rows (to check empty %) plus 2024 Turkey (spelled Türkiye).
+-- Inspect 2022 border-control rows (empty frequencies) and 2024 Türkiye entries (e.g. '20,30')
 SELECT
     report_year,
     "Country of origin" AS country,

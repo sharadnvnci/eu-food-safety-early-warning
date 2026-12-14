@@ -1,9 +1,22 @@
+-- =============================================================================
+-- Warehouse Fact Population & Analytics Feature Mart Build
+-- Purpose:
+--   1. Populate the 4 conformed fact tables in the 'integrated' schema
+--      (fact_faostat_annual, fact_trade_quarterly, fact_efsa_annual, and
+--      fact_alerts_quarterly) from standardised 'staging' tables.
+--   2. Build analytics.mart_quarterly_risk at the (origin_country_iso, hs2_code,
+--      year_quarter) grain with strictly lagged predictors to prevent leakage.
+--   3. Verify split-role row counts, positive target prevalence, and lagged
+--      border rejection totals across WARMUP, TRAIN, VAL, and BACKTEST splits.
+-- =============================================================================
+
 -- =========================================================================
 -- 1. integrated.fact_faostat_annual (Pivots kg/ha & tonnes + LOCF + 3yr growth)
 -- =========================================================================
 TRUNCATE TABLE integrated.fact_faostat_annual;
 
 WITH pivoted_fao AS (
+    -- Pivot FAOSTAT elements 5159 (kg/ha) and 5157 (tonnes) onto one country-year row
     SELECT
         country_iso,
         year,
@@ -13,11 +26,13 @@ WITH pivoted_fao AS (
     GROUP BY country_iso, year
 ),
 country_years AS (
+    -- Build a dense 2016-2026 spine per country so trailing reporting gaps can be carried forward
     SELECT DISTINCT p.country_iso, y.year
     FROM pivoted_fao p
     CROSS JOIN generate_series(2016, 2026) AS y(year)
 ),
 joined_fao AS (
+    -- Assign running observation group counters to enable Last Observation Carried Forward (LOCF)
     SELECT
         cy.country_iso,
         cy.year,
@@ -30,6 +45,7 @@ joined_fao AS (
         ON pf.country_iso = cy.country_iso AND pf.year = cy.year
 ),
 locf_fao AS (
+    -- Carry forward the most recent reported value within each partition and flag imputed rows
     SELECT
         country_iso,
         year,
@@ -47,6 +63,7 @@ SELECT
     year,
     ROUND(pesticide_kg_per_ha, 4),
     ROUND(pesticide_total_tonnes, 4),
+    -- Compute 3-year percentage change in pesticide application intensity (kg/ha)
     CASE
         WHEN LAG(pesticide_kg_per_ha, 3) OVER (PARTITION BY country_iso ORDER BY year) > 0
         THEN ROUND(
@@ -67,6 +84,7 @@ WHERE year BETWEEN 2018 AND 2026;
 TRUNCATE TABLE integrated.fact_trade_quarterly;
 
 WITH agg_trade AS (
+    -- Roll up monthly Eurostat trade flows to the 2-digit HS chapter and calendar quarter
     SELECT
         partner_country_iso AS origin_country_iso,
         hs2_code,
@@ -77,6 +95,7 @@ WITH agg_trade AS (
     GROUP BY partner_country_iso, hs2_code, year_quarter
 ),
 active_routes AS (
+    -- Identify all (origin_country_iso, hs2_code) pairs with at least one positive EU import flow
     SELECT DISTINCT origin_country_iso, hs2_code
     FROM agg_trade
     WHERE qty_100kg > 0 OR val_eur > 0
@@ -84,6 +103,7 @@ active_routes AS (
 INSERT INTO integrated.fact_trade_quarterly (
     origin_country_iso, hs2_code, year_quarter, import_qty_100kg, import_val_eur, is_active_route
 )
+-- Cross-join active routes with all 24 quarters (2020-Q1..2025-Q4), backfilling off-season quarters with 0
 SELECT
     ar.origin_country_iso,
     ar.hs2_code,
@@ -105,6 +125,7 @@ WHERE dt.year BETWEEN 2020 AND 2025;
 TRUNCATE TABLE integrated.fact_efsa_annual;
 
 WITH efsa_exc_agg AS (
+    -- Aggregate EFSA sample counts, near-miss rates, and legal non-compliance rates by HS-2 chapter
     SELECT
         e.origin_country_iso,
         zc.hs2_code,
@@ -117,6 +138,7 @@ WITH efsa_exc_agg AS (
     GROUP BY e.origin_country_iso, zc.hs2_code, e.report_year
 ),
 efsa_bc_agg AS (
+    -- Extract the maximum Reg. (EU) 2019/1793 border check frequency (%) per route and year
     SELECT
         bc.origin_country_iso,
         zc.hs2_code,
@@ -129,6 +151,7 @@ efsa_bc_agg AS (
 INSERT INTO integrated.fact_efsa_annual (
     origin_country_iso, hs2_code, report_year, objective_samples, near_miss_rate, non_compliant_rate, max_border_freq_pct
 )
+-- Full outer join ensures routes with border controls but zero exceeded samples (and vice versa) are retained
 SELECT
     COALESCE(ex.origin_country_iso, bc.origin_country_iso),
     COALESCE(ex.hs2_code, bc.hs2_code),
@@ -161,9 +184,13 @@ SELECT
 FROM staging.rasff_alerts
 GROUP BY origin_country_iso, hs2_code, year_quarter;
 
+-- =========================================================================
+-- 5. analytics.mart_quarterly_risk (Lagged Multi-Source Modelling Panel)
+-- =========================================================================
 TRUNCATE TABLE analytics.mart_quarterly_risk CASCADE;
 
 WITH base_spine AS (
+    -- Join quarterly trade spine with contemporaneous RASFF alert counts and assign temporal split roles
     SELECT
         ft.origin_country_iso,
         ft.hs2_code,
@@ -188,6 +215,7 @@ WITH base_spine AS (
        AND fa.year_quarter = ft.year_quarter
 ),
 windowed_features AS (
+    -- Compute strictly lagged quarterly RASFF and trade features (t-1 and rolling t-4..t-1 windows)
     SELECT
         b.*,
         COALESCE(LAG(b.pest_alert_count, 1) OVER w, 0) AS rasff_pest_alerts_lag1,
@@ -224,8 +252,10 @@ SELECT
     wf.rasff_all_alerts_lag4_sum,
     wf.rasff_border_rejections_lag4_sum,
     wf.trade_qty_lag1,
+    -- Quarter-over-quarter (t-1 vs t-2) and year-over-year (t-1 vs t-5) import volume surge (%)
     CASE WHEN wf.trade_qty_lag2 > 0 THEN ROUND(((wf.trade_qty_lag1 - wf.trade_qty_lag2) / wf.trade_qty_lag2) * 100.0, 4) ELSE NULL END,
     CASE WHEN wf.trade_qty_lag5 > 0 THEN ROUND(((wf.trade_qty_lag1 - wf.trade_qty_lag5) / wf.trade_qty_lag5) * 100.0, 4) ELSE NULL END,
+    -- Volume-normalised alert rate: trailing 4-quarter pesticide alerts per 1,000 tonnes
     CASE WHEN (wf.trade_qty_lag4_sum / 10000.0) > 0 THEN ROUND(wf.rasff_pest_alerts_lag4_sum / (wf.trade_qty_lag4_sum / 10000.0), 6) ELSE 0.000000 END,
     efsa_lag.near_miss_rate,
     efsa_lag.non_compliant_rate,
@@ -236,6 +266,7 @@ SELECT
     fao_lag.pest_3yr_growth_pct,
     CASE WHEN fao_lag.pesticide_kg_per_ha IS NULL AND fao_lag.pesticide_total_tonnes IS NULL THEN 1 ELSE 0 END
 FROM windowed_features wf
+-- Strictly lag annual EFSA metrics to prior completed report years (report_year <= year - 1)
 LEFT JOIN LATERAL (
     SELECT near_miss_rate, non_compliant_rate, max_border_freq_pct
     FROM integrated.fact_efsa_annual fe
@@ -245,6 +276,7 @@ LEFT JOIN LATERAL (
     ORDER BY fe.report_year DESC
     LIMIT 1
 ) efsa_lag ON TRUE
+-- Strictly lag annual FAOSTAT metrics to prior completed years (year <= year - 1)
 LEFT JOIN LATERAL (
     SELECT pesticide_kg_per_ha, pesticide_total_tonnes, pest_3yr_growth_pct
     FROM integrated.fact_faostat_annual ff
@@ -253,9 +285,14 @@ LEFT JOIN LATERAL (
     ORDER BY ff.year DESC
     LIMIT 1
 ) fao_lag ON TRUE
+-- Retain 2020 warmup rows plus active modelling routes with positive trailing 4-quarter trade
 WHERE wf.split_role = 'WARMUP' OR wf.trade_qty_lag4_sum > 0;
 
--- Phase 5 Verification Query
+-- =========================================================================
+-- 6. Verification & Border-Rejection Refresh Checks
+-- =========================================================================
+
+-- Initial split-role summary audit
 SELECT
     split_role,
     COUNT(*) AS total_rows,
@@ -266,6 +303,7 @@ FROM analytics.mart_quarterly_risk
 GROUP BY split_role
 ORDER BY MIN(year);
 
+-- Standalone refresh of integrated.fact_alerts_quarterly (verifying border_rejection_count)
 TRUNCATE TABLE integrated.fact_alerts_quarterly;
 
 INSERT INTO integrated.fact_alerts_quarterly (
@@ -281,6 +319,7 @@ SELECT
 FROM staging.rasff_alerts
 GROUP BY origin_country_iso, hs2_code, year_quarter;
 
+-- Final split-role summary including trailing 4-quarter border rejections
 SELECT
     split_role,
     COUNT(*) AS total_rows,

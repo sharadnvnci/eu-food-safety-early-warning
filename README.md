@@ -36,13 +36,14 @@ ZENODO_TOKEN=your_token
 2. Database Architecture & Shared Archive
 
 • Shared Data & Database Archive (Google Drive): https://drive.google.com/drive/folders/1O3lFLSpzZlNkmJ_LiqK80MuZ-S3xj8XJ?usp=drive_link
+
 • MongoDB (food_safety_ai.raw_rasff): 91,024 unique RASFF notifications (57,278 Excel-only, 29,710 JSON-only, 4,036 Excel+JSON).
 • PostgreSQL (food_safety_ai) - 4 schemas:
 	• raw: ingestion_log, eurostat_trade (249,882), faostat_pesticides (104,650), raw_efsa_general_exceedances (22,810), raw_efsa_import_exceedances (2,156), raw_efsa_border_controls (136), plus initial dim_country / dim_country_alias seeds.
-	• integrated (reference layer): dim_country (250), dim_country_alias (1,143), dim_time (32 quarters, 2019-Q1–2026-Q4), dim_commodity (86 HS-4 + 0600–1400 chapter sentinels), and zenodo_crosswalk (206 EFSA matrix_code mappings).
-	• staging: faostat_pesticides (3,141), eurostat_monthly (86,068), efsa_exceedances (15,048), efsa_border_controls (61), and rasff_alerts (10,572).
-	• integrated (fact layer): fact_faostat_annual, fact_trade_quarterly, fact_efsa_annual, and fact_alerts_quarterly.
-	• analytics: mart_quarterly_risk (30,352 active route-quarters: 6,140 WARMUP, 14,251 TRAIN, 4,953 VAL, 5,008 BACKTEST), model_risk_scores, and backtest_evaluation.
+   • integrated (reference layer): dim_country (250), dim_country_alias (1,143), dim_time (32 quarters, 2019-Q1–2026-Q4), dim_commodity (86 HS-4 + 0600–1400 chapter sentinels), and zenodo_crosswalk (206 EFSA matrix_code mappings).
+   • staging: faostat_pesticides (3,141), eurostat_monthly (86,068), efsa_exceedances (15,048), efsa_border_controls (61), and rasff_alerts (10,572).
+   • integrated (fact layer): fact_faostat_annual, fact_trade_quarterly, fact_efsa_annual, and fact_alerts_quarterly.
+   • analytics: mart_quarterly_risk (30,352 active route-quarters: 6,140 WARMUP, 14,251 TRAIN, 4,953 VAL, 5,008 BACKTEST), model_risk_scores, and backtest_evaluation.
 
 Restore MongoDB Locally (if using raw_rasff.archive)
 

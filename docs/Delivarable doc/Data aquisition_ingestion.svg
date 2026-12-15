@@ -1,0 +1,190 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248.46 1393.21" width="1248.46" height="1393.21" id="m8d0079__root" data-diagram-type="flowchart">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-frame{fill:none;stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-header{fill:var(--m-group-hdr)}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .t-label{font-size:13px;font-weight:500}.mercat .t-group{font-size:12px;font-weight:600}.mercat .t-edge{font-size:11px;font-weight:400}.mercat .m-rt-bold{font-weight:700}.mercat .m-rt-regular{font-weight:400}.mercat .m-rt-italic{font-style:italic}</style>
+  <style data-mercat-style="theme-light">#m8d0079__root{--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-hdr:#f4f4f4;--m-group-text:#1f1f1f;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7}</style>
+  <style data-mercat-style="theme-dark">#m8d0079__root.dark{--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-hdr:#292929;--m-group-text:#e3e3e3;--m-pill-bg:#232323;--m-pill-border:#424242}</style>
+  <style data-mercat-style="type">#m8d0079__root .m-node .flowchart-divider,#m8d0079__root .m-group .flowchart-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#m8d0079__root .m-group&gt;.m-shape{stroke:none}#m8d0079__root .m-group&gt;.m-header{fill:var(--m-group-hdr);stroke:none}#m8d0079__root .m-label.flowchart-subgraph-title{fill:var(--m-text-sec);font-size:12px;font-weight:600}</style>
+  <g class="mercat mercat-flowchart">
+    <defs>
+      <marker id="m8d0079__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/>
+      </marker>
+    </defs>
+    <g>
+      <g class="m-node m-group" id="m8d0079__group__L1" data-role="container">
+        <rect x="20" y="20" width="838.98" height="137.8" rx="6" ry="6" class="m-shape"/>
+        <path d="M 20 26 Q 20 20, 26 20 L 852.98 20 Q 858.98 20, 858.98 26 L 858.98 48 L 20 48 Z" class="m-header"/>
+        <line x1="20" y1="48" x2="858.98" y2="48" class="flowchart-divider"/>
+        <rect x="20" y="20" width="838.98" height="137.8" rx="6" ry="6" class="m-frame"/>
+        <text x="32" y="34" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Lane 1: Food Alerts (Semi-Structured)</text>
+      </g>
+      <g class="m-node m-group" id="m8d0079__group__L2" data-role="container">
+        <rect x="27.74" y="481.01" width="813.03" height="137.8" rx="6" ry="6" class="m-shape"/>
+        <path d="M 27.74 487.01 Q 27.74 481.01, 33.74 481.01 L 834.77 481.01 Q 840.77 481.01, 840.77 487.01 L 840.77 509.01 L 27.74 509.01 Z" class="m-header"/>
+        <line x1="27.74" y1="509.01" x2="840.77" y2="509.01" class="flowchart-divider"/>
+        <rect x="27.74" y="481.01" width="813.03" height="137.8" rx="6" ry="6" class="m-frame"/>
+        <text x="39.74" y="495.01" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Lane 2: EU Trade Flows (API Stream)</text>
+      </g>
+      <g class="m-node m-group" id="m8d0079__group__L3" data-role="container">
+        <rect x="36.04" y="743.51" width="818.89" height="137.8" rx="6" ry="6" class="m-shape"/>
+        <path d="M 36.04 749.51 Q 36.04 743.51, 42.04 743.51 L 848.93 743.51 Q 854.93 743.51, 854.93 749.51 L 854.93 771.51 L 36.04 771.51 Z" class="m-header"/>
+        <line x1="36.04" y1="771.51" x2="854.93" y2="771.51" class="flowchart-divider"/>
+        <rect x="36.04" y="743.51" width="818.89" height="137.8" rx="6" ry="6" class="m-frame"/>
+        <text x="48.04" y="757.51" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Lane 3: Border &amp; MRL Checks (Spreadsheets)</text>
+      </g>
+      <g class="m-node m-group" id="m8d0079__group__L4" data-role="container">
+        <rect x="43.46" y="1235.41" width="798.22" height="137.8" rx="6" ry="6" class="m-shape"/>
+        <path d="M 43.46 1241.41 Q 43.46 1235.41, 49.46 1235.41 L 835.68 1235.41 Q 841.68 1235.41, 841.68 1241.41 L 841.68 1263.41 L 43.46 1263.41 Z" class="m-header"/>
+        <line x1="43.46" y1="1263.41" x2="841.68" y2="1263.41" class="flowchart-divider"/>
+        <rect x="43.46" y="1235.41" width="798.22" height="137.8" rx="6" ry="6" class="m-frame"/>
+        <text x="55.46" y="1249.41" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Lane 4: Pesticide Usage (Bulk Tabular)</text>
+      </g>
+      <g class="m-node m-group" id="m8d0079__group__W" data-role="container">
+        <rect x="918.98" y="449.11" width="309.49" height="492.1" rx="6" ry="6" class="m-shape"/>
+        <path d="M 918.98 455.11 Q 918.98 449.11, 924.98 449.11 L 1222.46 449.11 Q 1228.46 449.11, 1228.46 455.11 L 1228.46 477.11 L 918.98 477.11 Z" class="m-header"/>
+        <line x1="918.98" y1="477.11" x2="1228.46" y2="477.11" class="flowchart-divider"/>
+        <rect x="918.98" y="449.11" width="309.49" height="492.1" rx="6" ry="6" class="m-frame"/>
+        <text x="930.98" y="463.11" class="m-label flowchart-subgraph-title t-group" text-anchor="start">Shared Warehouse &amp; ML Ranking</text>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__S1__I1__0" data-role="connector">
+        <path d="M 179.36 102.9 L 245.98 102.9" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__I1__R1__0" data-role="connector">
+        <path d="M 397.63 102.9 L 490.4 102.9" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__R1__C1__0" data-role="connector">
+        <path d="M 584.49 102.9 L 669.28 102.9" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__S2__I2__0" data-role="connector">
+        <path d="M 171.61 563.91 L 260.87 563.91" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__I2__R2__0" data-role="connector">
+        <path d="M 382.75 563.91 L 466.87 563.91" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__R2__C2__0" data-role="connector">
+        <path d="M 608.02 563.91 L 687.49 563.91" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__S3__I3__0" data-role="connector">
+        <path d="M 163.32 826.41 L 238.01 826.41" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__I3__R3__0" data-role="connector">
+        <path d="M 405.61 826.41 L 466.87 826.41" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__R3__C3__0" data-role="connector">
+        <path d="M 608.02 826.41 L 673.33 826.41" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__S4__I4__0" data-role="connector">
+        <path d="M 155.89 1318.31 L 260.18 1318.31" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__I4__R4__0" data-role="connector">
+        <path d="M 383.43 1318.31 L 464.26 1318.31" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__R4__C4__0" data-role="connector">
+        <path d="M 610.63 1318.31 L 686.58 1318.31" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__C1__INT__0" data-role="connector">
+        <path d="M 838.98 102.9 L 854.98 102.9 Q 860.98 102.9, 860.98 108.9 L 860.98 534.46 Q 860.98 540.46, 866.98 540.46 L 948.7 540.46" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__C2__INT__0" data-role="connector">
+        <path d="M 820.77 563.91 L 866.98 563.91 Q 872.98 563.91, 872.98 557.91 L 872.98 546.46 Q 872.98 540.46, 878.98 540.46 L 948.7 540.46" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__C3__INT__0" data-role="connector">
+        <path d="M 834.93 826.41 L 878.98 826.41 Q 884.98 826.41, 884.98 820.41 L 884.98 546.46 Q 884.98 540.46, 890.98 540.46 L 948.7 540.46" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__C4__INT__0" data-role="connector">
+        <path d="M 821.68 1318.31 L 890.98 1318.31 Q 896.98 1318.31, 896.98 1312.31 L 896.98 546.46 Q 896.98 540.46, 902.98 540.46 L 948.7 540.46" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__INT__MART__0" data-role="connector">
+        <path d="M 1073.72 583.81 L 1073.72 702.46" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-edge" id="m8d0079__edge__MART__ML__0" data-role="connector">
+        <path d="M 1073.72 790.51 L 1073.72 849.16" class="m-path" marker-end="url(#m8d0079__mk-arrow)"/>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__S1" data-role="vertex">
+        <rect x="40" y="76" width="139.36" height="53.8" class="m-shape"/>
+        <text x="109.68" y="102.9" class="m-label t-label" text-anchor="middle"><tspan x="109.68" dy="-8.45px" class="m-rt-bold">RASFF</tspan><tspan x="109.68" dy="16.9px" class="m-rt-regular">Excel + API JSON</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__S2" data-role="vertex">
+        <rect x="47.74" y="537.01" width="123.87" height="53.8" class="m-shape"/>
+        <text x="109.68" y="563.91" class="m-label t-label" text-anchor="middle"><tspan x="109.68" dy="-8.45px" class="m-rt-bold">Eurostat</tspan><tspan x="109.68" dy="16.9px" class="m-rt-regular">SDMX CSV API</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__S3" data-role="vertex">
+        <rect x="56.04" y="799.51" width="107.29" height="53.8" class="m-shape"/>
+        <text x="109.68" y="826.41" class="m-label t-label" text-anchor="middle"><tspan x="109.68" dy="-8.45px" class="m-rt-bold">EFSA</tspan><tspan x="109.68" dy="16.9px" class="m-rt-regular">Zenodo .xlsx</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__S4" data-role="vertex">
+        <rect x="63.46" y="1291.41" width="92.43" height="53.8" class="m-shape"/>
+        <text x="109.68" y="1318.31" class="m-label t-label" text-anchor="middle"><tspan x="109.68" dy="-8.45px" class="m-rt-bold">FAOSTAT</tspan><tspan x="109.68" dy="16.9px" class="m-rt-regular">Bulk .csv</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__I1" data-role="vertex">
+        <rect x="247.33" y="76" width="150.3" height="53.8" class="m-shape"/>
+        <text x="322.48" y="102.9" class="m-label t-label" text-anchor="middle"><tspan x="322.48" dy="-8.45px">Batch Scrape &amp;</tspan><tspan x="322.48" dy="16.9px">Excel+JSON Merge</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__I2" data-role="vertex">
+        <rect x="262.22" y="537.01" width="120.53" height="53.8" class="m-shape"/>
+        <text x="322.48" y="563.91" class="m-label t-label" text-anchor="middle"><tspan x="322.48" dy="-8.45px">Yearly API Pull</tspan><tspan x="322.48" dy="16.9px">(2020–2025)</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__I3" data-role="vertex">
+        <rect x="239.36" y="799.51" width="166.25" height="53.8" class="m-shape"/>
+        <text x="322.48" y="826.41" class="m-label t-label" text-anchor="middle"><tspan x="322.48" dy="-8.45px">MD5 Verify &amp;</tspan><tspan x="322.48" dy="16.9px">Dynamic Header Scan</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__I4" data-role="vertex">
+        <rect x="261.53" y="1291.41" width="121.9" height="53.8" class="m-shape"/>
+        <text x="322.48" y="1318.31" class="m-label t-label" text-anchor="middle"><tspan x="322.48" dy="-8.45px">Text Load +</tspan><tspan x="322.48" dy="16.9px">SHA-256 Audit</tspan></text>
+      </g>
+      <g class="m-node m-node--cylinder" id="m8d0079__node__R1" data-role="vertex">
+        <path d="M 491.75 78.47 L 491.75 127.33 A 46.37 10.47 0 0 0 584.49 127.33 L 584.49 78.47 Z" class="m-shape"/>
+        <ellipse cx="538.12" cy="78.47" rx="46.37" ry="10.47" class="m-shape"/>
+        <text x="538.12" y="113.37" class="m-label t-label" text-anchor="middle"><tspan x="538.12" dy="-8.45px" class="m-rt-bold">MongoDB</tspan><tspan x="538.12" dy="16.9px" class="m-rt-regular">raw_rasff</tspan></text>
+      </g>
+      <g class="m-node m-node--cylinder" id="m8d0079__node__R2" data-role="vertex">
+        <path d="M 468.22 539.48 L 468.22 588.34 A 69.9 10.47 0 0 0 608.02 588.34 L 608.02 539.48 Z" class="m-shape"/>
+        <ellipse cx="538.12" cy="539.48" rx="69.9" ry="10.47" class="m-shape"/>
+        <text x="538.12" y="574.38" class="m-label t-label" text-anchor="middle"><tspan x="538.12" dy="-8.45px" class="m-rt-bold">PostgreSQL: raw</tspan><tspan x="538.12" dy="16.9px" class="m-rt-regular">eurostat_trade</tspan></text>
+      </g>
+      <g class="m-node m-node--cylinder" id="m8d0079__node__R3" data-role="vertex">
+        <path d="M 468.22 801.98 L 468.22 850.84 A 69.9 10.47 0 0 0 608.02 850.84 L 608.02 801.98 Z" class="m-shape"/>
+        <ellipse cx="538.12" cy="801.98" rx="69.9" ry="10.47" class="m-shape"/>
+        <text x="538.12" y="836.88" class="m-label t-label" text-anchor="middle"><tspan x="538.12" dy="-8.45px" class="m-rt-bold">PostgreSQL: raw</tspan><tspan x="538.12" dy="16.9px" class="m-rt-regular">raw_efsa_*</tspan></text>
+      </g>
+      <g class="m-node m-node--cylinder" id="m8d0079__node__R4" data-role="vertex">
+        <path d="M 465.61 1293.88 L 465.61 1342.74 A 72.51 10.47 0 0 0 610.63 1342.74 L 610.63 1293.88 Z" class="m-shape"/>
+        <ellipse cx="538.12" cy="1293.88" rx="72.51" ry="10.47" class="m-shape"/>
+        <text x="538.12" y="1328.78" class="m-label t-label" text-anchor="middle"><tspan x="538.12" dy="-8.45px" class="m-rt-bold">PostgreSQL: raw</tspan><tspan x="538.12" dy="16.9px" class="m-rt-regular">faostat_pesticides</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__C1" data-role="vertex">
+        <rect x="670.63" y="76" width="168.35" height="53.8" class="m-shape"/>
+        <text x="754.81" y="102.9" class="m-label t-label" text-anchor="middle"><tspan x="754.81" dy="-8.45px">TF-IDF Product Match</tspan><tspan x="754.81" dy="16.9px">&amp; Pesticide Flag</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__C2" data-role="vertex">
+        <rect x="688.84" y="537.01" width="131.93" height="53.8" class="m-shape"/>
+        <text x="754.81" y="563.91" class="m-label t-label" text-anchor="middle"><tspan x="754.81" dy="-8.45px">Pad HS2→HS4 &amp;</tspan><tspan x="754.81" dy="16.9px">Pivot Qty / EUR</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__C3" data-role="vertex">
+        <rect x="674.68" y="799.51" width="160.25" height="53.8" class="m-shape"/>
+        <text x="754.81" y="826.41" class="m-label t-label" text-anchor="middle"><tspan x="754.81" dy="-8.45px">Parse '20,30'→30% &amp;</tspan><tspan x="754.81" dy="16.9px">Matrix Crosswalk</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__C4" data-role="vertex">
+        <rect x="687.93" y="1291.41" width="133.75" height="53.8" class="m-shape"/>
+        <text x="754.81" y="1318.31" class="m-label t-label" text-anchor="middle"><tspan x="754.81" dy="-8.45px">Strip '008 M49 &amp;</tspan><tspan x="754.81" dy="16.9px">Filter Item 1357</tspan></text>
+      </g>
+      <g class="m-node m-node--cylinder" id="m8d0079__node__INT" data-role="vertex">
+        <path d="M 950.05 510.12 L 950.05 570.81 A 123.67 13.01 0 0 0 1197.4 570.81 L 1197.4 510.12 Z" class="m-shape"/>
+        <ellipse cx="1073.72" cy="510.12" rx="123.67" ry="13.01" class="m-shape"/>
+        <text x="1073.72" y="553.47" class="m-label t-label" text-anchor="middle"><tspan x="1073.72" dy="-16.9px" class="m-rt-bold">PostgreSQL: staging &amp; integrated</tspan><tspan x="1073.72" dy="16.9px" class="m-rt-regular">Conformed Dimensions &amp; Facts</tspan><tspan x="1073.72" dy="16.9px" class="m-rt-regular">(Country × HS2 × Quarter)</tspan></text>
+      </g>
+      <g class="m-node m-node--cylinder" id="m8d0079__node__MART" data-role="vertex">
+        <path d="M 984.66 716.82 L 984.66 777.51 A 89.06 13.01 0 0 0 1162.78 777.51 L 1162.78 716.82 Z" class="m-shape"/>
+        <ellipse cx="1073.72" cy="716.82" rx="89.06" ry="13.01" class="m-shape"/>
+        <text x="1073.72" y="760.17" class="m-label t-label" text-anchor="middle"><tspan x="1073.72" dy="-16.9px" class="m-rt-bold">PostgreSQL: analytics</tspan><tspan x="1073.72" dy="16.9px" class="m-rt-regular m-rt-italic">mart_quarterly_risk</tspan><tspan x="1073.72" dy="16.9px" class="m-rt-regular">(30,352 Lagged Routes)</tspan></text>
+      </g>
+      <g class="m-node m-node--rect" id="m8d0079__node__ML" data-role="vertex">
+        <rect x="973.21" y="850.51" width="201.01" height="70.7" class="m-shape"/>
+        <text x="1073.72" y="885.86" class="m-label t-label" text-anchor="middle"><tspan x="1073.72" dy="-16.9px" class="m-rt-bold">AI Risk Ranking</tspan><tspan x="1073.72" dy="16.9px" class="m-rt-regular">Baseline, HGAM &amp; XGBoost</tspan><tspan x="1073.72" dy="16.9px" class="m-rt-regular">→ Top-K% Risk Tiers</tspan></text>
+      </g>
+      <g class="m-edge-label">
+        <rect x="1021.66" y="625.51" width="104.11" height="36.6" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1073.72" y="643.81" class="m-label t-edge" text-anchor="middle"><tspan x="1073.72" dy="-7.15px">Temporal Lags &amp;</tspan><tspan x="1073.72" dy="14.3px">Dead-Route Filter</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

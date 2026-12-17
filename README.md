@@ -1,7 +1,7 @@
 # Risk Ranking of EU Food-Safety Alerts Using Trade Patterns and Historical Risk Indicators
 
 Quarterly pesticide-alert risk ranking for non-EU plant-import routes (HS Chapters 06–14, 2020–2025) combining RASFF alerts, Eurostat Comext trade flows, EFSA official pesticide monitoring/border controls, and FAOSTAT national pesticide use.
-
+* **Github link: ** [GitHub Link](https://github.com/sharadnvnci/eu-food-safety-early-warning)
 ---
 
 ## 1. Prerequisites & Environment Setup
@@ -138,3 +138,29 @@ pg_restore -U postgres -h localhost -d food_safety_ai --no-owner --no-privileges
 > **Note on Optional PostgreSQL Persistence:** Set `FOOD_SAFETY_DB_URL` in your shell before executing the database persistence cells in Notebook 10 or launching the dashboard (`export FOOD_SAFETY_DB_URL="postgresql://username:password@localhost:5432/database_name"`). The dashboard reads the frozen model configuration and falls back to CSV files when no database connection is configured.
 >
 > **Note on Dashboard Interpretation:** The dashboard displays retrospective 2025 backtesting estimates, not live forecasts. The generated risk scores support the prioritisation of country–commodity routes under limited monitoring capacity and should not be interpreted as confirmed contamination probabilities.
+
+---
+
+## 4. Pipeline Inputs, Intermediate Artefacts & Outputs
+
+### Expected Inputs
+* **External Data Sources:** FAOSTAT Pesticides Use (`RP` CSV), Eurostat Comext (`DS-045409` SDMX API), RASFF Window (pre-2021 `.xlsx` + REST API JSONs), and EFSA 2021–2024 Zenodo `.xlsx` workbooks.
+* **Reference Nomenclature (`data/reference/`):** `harmonized-system.csv`, `sections.csv`, `hs6_commodity_map.json`, and `S1_list_entries_by_version_2010_2026.csv`.
+* **Configuration:** `.env` (MongoDB and PostgreSQL credentials) and `requirements.txt` / `dashboard/requirements.txt`.
+
+### Intermediate Artefacts
+* **Raw Local Cache (`data/raw/`):** `rasff_pre_2021.xlsx`, `rasff_notifications_complete.json`, `rasff_detailed_notifications/*.json` (`33,746` files), and `efsa/*.xlsx` (`4` workbooks).
+* **Lookup Mappings (`data/mappings/`):** `efsa_evaluation_lookup.csv` and `rasff_hazard_category_lookup.csv`.
+* **Warehouse Layers (`food_safety_ai`):**
+  * **MongoDB:** `raw_rasff` (`91,024` merged documents).
+  * **PostgreSQL `raw`:** `ingestion_log`, `eurostat_trade` (`249,882`), `faostat_pesticides` (`104,650`), and `raw_efsa_*` (`25,102`).
+  * **PostgreSQL `integrated` (reference):** `dim_country` (`250`), `dim_country_alias` (`1,143`), `dim_time` (`32`), `dim_commodity` (`86`), and `zenodo_crosswalk` (`206`).
+  * **PostgreSQL `staging`:** `faostat_pesticides` (`3,141`), `eurostat_monthly` (`86,068`), `efsa_exceedances` (`15,048`), `efsa_border_controls` (`61`), and `rasff_alerts` (`10,572`).
+  * **PostgreSQL `integrated` (facts):** `fact_faostat_annual`, `fact_trade_quarterly`, `fact_efsa_annual`, and `fact_alerts_quarterly`.
+* **ML Handoff Snapshots (`data/handoff/`):** `mart_quarterly_risk.csv` (`30,352` rows), `dim_country.csv`, and `dim_commodity_hs2.csv`.
+
+### Final Outputs
+* **Analytics Mart & Scoring Tables (`analytics.*`):** `mart_quarterly_risk` (`30,352` lagged route-quarters), `model_risk_scores`, and `backtest_evaluation`.
+* **Model & Evaluation Artefacts:** 2024 validation ablations (`E1`–`E4`), 2025 backtest metrics (`Recall@10%`, `Precision@10%`, `Lift@10%`, `NDCG@10%`, `AP`, `ROC-AUC`, `Brier Score`), SHAP feature attributions, and priority tier rankings (`Critical`, `High`, `Medium`, `Low`).
+* **Interactive Dashboard:** Streamlit web application (`dashboard/app.py` running at `http://localhost:8501`).
+
